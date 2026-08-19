@@ -2,7 +2,7 @@ using Il2CppReloaded.Gameplay;
 using PvZReCoreLib.Content.Common.Behavior;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants;
+namespace PvZCompleteCollection2.Plants;
 
 // Throws a zombie in a high arc off the right edge of the lawn and removes it (Tumbleweed: PvZ2's "flip them off the lawn").
 // Same shape as ZombieWaterLaunch: the arc is driven in game ticks (so it follows the game speed) by a ZombieEffect (TossEffect) on

@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Citron - PvZ2 plant (Far Future), checked against https://plantsvszombies.wiki.gg/wiki/Citron and PLANTPROPERTIES.json (CitronDefault) +
 // PROJECTILETYPES.json (PlasmaBall) + the ripped PAM (CITRON, T_CITRON_CITRUS_ORB, T_CITRON_CITRUS_ORB_HIT).

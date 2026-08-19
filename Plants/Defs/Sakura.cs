@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Sakura - PvZ2 plant (13.0.1), checked against https://plantsvszombies.wiki.gg/wiki/Sakura and the ripped PAM (SAKURA, SAKURA_PROJECTILE,
 // SAKURA_FX). The PLANTPROPERTIES data has no entry for her, so the numbers are the wiki's.

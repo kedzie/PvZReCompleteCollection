@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Buttercup - PvZ2 plant (9.5.1, Buttercup Brawl arena), checked against https://plantsvszombies.wiki.gg/wiki/Buttercup_(PvZ2) and the ripped PAM
 // (BUTTERCUP, SPLAT_KERNALPULT_BUTTER, BUTTERCUP_BUTTER). The PLANTPROPERTIES data has no entry for her (an arena plant), so the numbers are the wiki's.

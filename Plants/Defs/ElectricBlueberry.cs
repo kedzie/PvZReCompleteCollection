@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Electric Blueberry - PvZ2 plant (Neon Mixtape Tour side B), checked against https://plantsvszombies.wiki.gg/wiki/Electric_Blueberry
 // and PLANTPROPERTIES.json (ElectricBlueberryDefault) + the ripped PAM (ELECTRICBLUEBERRY, ELECTRICBLUEBERRY_CLOUD_PROJECTILE).

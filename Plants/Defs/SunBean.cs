@@ -11,7 +11,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Sun Bean - PvZ2 plant, checked against https://plantsvszombies.wiki.gg/wiki/Sun_Bean and PLANTPROPERTIES.json (SunBeanDefault)
 // + the ripped PAM (SUNBEAN).

@@ -3,7 +3,7 @@ using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Util;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants;
+namespace PvZCompleteCollection2.Plants;
 
 // The flight of a shot that goes for ONE chosen zombie anywhere on the lawn, in any lane (Homing Thistle, Sling Pea), instead of
 // travelling down its own lane. The native projectile motions all keep the projectile in its lane (Straight) or aim a lob at a

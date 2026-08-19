@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Dandelion - PvZ2 premium plant (3.4.4), checked against https://plantsvszombies.wiki.gg/wiki/Dandelion_(PvZ2) and PLANTPROPERTIES.json
 // (DandelionDefault) + PROJECTILETYPES.json (DandelionDefault) + the ripped PAM (DANDELION, T_DANDELION_PROJECTILE, T_DANDELION_EXPLOSION).

@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Lava Guava - PvZ2 premium plant, checked against https://plantsvszombies.wiki.gg/wiki/Lava_Guava and PLANTPROPERTIES.json (LavaGuavaDefault),
 // GRIDITEMPROPS.json (GridItemLavaDefault) + the ripped PAMs (LAVAGUAVA, LAVAGUAVA_LAVA).

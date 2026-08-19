@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Devour Bloom - PvZ2 plant (12.3), checked against https://plantsvszombies.wiki.gg/wiki/Devour_Bloom and PLANTPROPERTIES.json
 // (DevourbloomDefault) + the ripped PAM (DEVOURBLOOM).

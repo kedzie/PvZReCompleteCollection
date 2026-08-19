@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Tumbleweed - PvZ2 premium plant, checked against https://plantsvszombies.wiki.gg/wiki/Tumbleweed (and its Almanac /
 // upgrade templates) and PROJECTILETYPES.json (TumbleweedDefault, TumbleweedOnFire).

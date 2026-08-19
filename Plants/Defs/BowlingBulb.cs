@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Bowling Bulb - PvZ2 plant (Big Wave Beach), checked against https://plantsvszombies.wiki.gg/wiki/Bowling_Bulb and PLANTPROPERTIES.json
 // (BowlingBulbDefault) + PROJECTILETYPES.json (BowlingBulbDefault / 2 / 3) + the ripped PAM (BOWLINGBULB, BOWLINGBULB_PROJECTILE1..3).

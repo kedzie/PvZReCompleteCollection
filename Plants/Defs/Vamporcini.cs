@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Vamporcini - PvZ2 plant (10.0.1), checked against https://plantsvszombies.wiki.gg/wiki/Vamporcini and PLANTPROPERTIES.json
 // (VamporciniDefault) + the ripped PAM (VAMPORCINI).
