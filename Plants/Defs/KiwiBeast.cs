@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Kiwi Beast - PvZ2 premium plant (Jurassic Marsh), checked against https://plantsvszombies.wiki.gg/wiki/Kiwibeast and PLANTPROPERTIES.json
 // (KiwiBeastDefault) + the ripped PAMs (KIWIBEAST, KIWIBEAST_ATTACK_PULSE, KIWIBEAST_TILE_HIT).

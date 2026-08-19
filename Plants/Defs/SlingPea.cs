@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Sling Pea - PvZ2 premium plant, checked against https://plantsvszombies.wiki.gg/wiki/Sling_Pea and PLANTPROPERTIES.json /
 // PROJECTILETYPES.json (SlingPeaDefault).

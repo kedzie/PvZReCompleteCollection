@@ -3,7 +3,7 @@ using PvZReCoreLib.Content.Common.Behavior;
 using PvZReCoreLib.Content.Plants;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants;
+namespace PvZCompleteCollection2.Plants;
 
 // Thyme Warp's rewind: every zombie on the lawn is taken out of time and put back at the start of the lawn (the ninth column), with
 // its health restored. Driven tick by tick (game ticks, so it follows the game speed) by a ZombieEffect (WarpEffect) on the shared

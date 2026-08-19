@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Ghost Pepper - PvZ2 Lawn of Doom plant, checked against https://plantsvszombies.wiki.gg/wiki/Ghost_Pepper and PLANTPROPERTIES.json
 // (GhostPepperDefault) + the ripped PAM (GHOSTPEPPER).

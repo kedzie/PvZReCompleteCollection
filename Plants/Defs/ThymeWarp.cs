@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Thyme Warp - PvZ2 plant (Neon Mixtape Tour), checked against https://plantsvszombies.wiki.gg/wiki/Thyme_Warp and
 // PLANTPROPERTIES.json (ThymeWarpDefault) + the ripped PAM (THYMEWARP, THYMEWARP_ZOMBIE_WARP).

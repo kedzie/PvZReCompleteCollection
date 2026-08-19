@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Boomberry - PvZ2 plant (Pirate Seas event plant), checked against https://plantsvszombies.wiki.gg/wiki/Boomberry and PLANTPROPERTIES.json /
 // PROJECTILETYPES.json (BoomberryDefault) + the ripped PAMs (BOOMBERRY, BOOMBERRY_PROJECTILE, BOOMBERRY_EXPLOSION).

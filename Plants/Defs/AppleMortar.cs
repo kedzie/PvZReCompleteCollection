@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Apple Mortar - PvZ2 premium plant, checked against https://plantsvszombies.wiki.gg/wiki/Apple_Mortar and PLANTPROPERTIES.json /
 // PROJECTILETYPES.json (AppleMortarDefault) + the ripped PAMs (APPLEMORTAR, T_APPLEMORTAR_PROJECTILE, T_APPLEMORTAR_EXPLOSION).
