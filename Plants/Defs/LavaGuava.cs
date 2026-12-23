@@ -66,6 +66,9 @@ public class LavaGuavaDefinition : CustomPlantDefinition
 
         m_entryStatus = ReloadedEntryStatus.Ready;
 
+        // The lava pool needs real ground: not on water / a lilypad.
+        m_requiresGround = true;
+
         SetName("Lava Guava", false);
         SetDescription("Lava Guava erupts the moment a zombie touches him, blasting everything around him, and melts into a pool of lava that keeps burning zombies for twelve seconds. Nothing can be planted on the lava until it cools.", false);
         SetTooltip("Erupts when touched: 200 damage in a 3x3 area, then a lava pool (100 damage a second) for 12 seconds.", false);

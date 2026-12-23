@@ -29,6 +29,9 @@ public class PrimalPotatoMineDefinition : CustomPlantDefinition
 
         m_entryStatus = ReloadedEntryStatus.Ready;
 
+        // Digs into real ground, like the Potato Mine: not on water / a lilypad.
+        m_requiresGround = true;
+
         SetName("Primal Potato Mine", false);
         SetDescription("Primal Potato Mine digs in and arms itself in five seconds - much quicker than a plain Potato Mine. When a zombie steps on it, it blows up with a far bigger bang, taking out everything around it.", false);
         SetTooltip("A fast-arming mine with a large blast radius.", false);
@@ -175,6 +178,16 @@ public class PrimalPotatoMineBehaviorController : CustomPlantBehaviorController
         }
     }
 
+    // A Digger zombie underground (tunnelling to the left of the lawn, or paused after losing its axe). The game's "can be hit" test is false
+    // for it while it tunnels, so every plant, the Potato Mine included, ignores it. The wiki says nothing about burrowing zombies (it only
+    // lists the flying ones as untouchable); a mine that is dug in right where the Digger passes under it is meant to get it, so the mine
+    // both goes off for it and hits it in the blast.
+    private static bool IsTunnelingDigger(Zombie zombie)
+    {
+        return zombie.mZombieType == ZombieType.Digger
+            && (zombie.mZombiePhase == ZombiePhase.DiggerTunneling || zombie.mZombiePhase == ZombiePhase.DiggerTunnelingPauseWithoutAxe);
+    }
+
     // Any live, ground zombie of the mine's own lane standing on (or just about to chew) its tile.
     private Zombie FindTriggeringZombie()
     {
@@ -190,7 +203,7 @@ public class PrimalPotatoMineBehaviorController : CustomPlantBehaviorController
                 || zombie.mMindControlled
                 || zombie.mRow != Plant.mRow
                 || zombie.mZombieType == ZombieType.Gravestone
-                || !zombie.EffectedByDamage(DamageRangeFlags.Ground))
+                || !(zombie.EffectedByDamage(DamageRangeFlags.Ground) || IsTunnelingDigger(zombie)))
             {
                 continue;
             }
@@ -233,7 +246,7 @@ public class PrimalPotatoMineBehaviorController : CustomPlantBehaviorController
                 || zombie.mMindControlled
                 || zombie.mZombieType == ZombieType.Gravestone
                 || Math.Abs(zombie.mRow - Plant.mRow) > 1
-                || !zombie.EffectedByDamage(DamageRangeFlags.Ground))
+                || !(zombie.EffectedByDamage(DamageRangeFlags.Ground) || IsTunnelingDigger(zombie)))
             {
                 continue;
             }

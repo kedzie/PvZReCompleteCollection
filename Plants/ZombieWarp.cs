@@ -70,6 +70,17 @@ public static class ZombieWarp
         }
     }
 
+    // True for a zombie that is on the lawn and may be taken out of time (not scenery, not mind controlled, not already warping).
+    internal static bool CanBeWarpedNow(Board board, Zombie zombie)
+    {
+        return zombie != null
+               && !zombie.IsDeadOrDying()
+               && !zombie.mMindControlled
+               && CanBeWarped(zombie)
+               && !IsWarping(zombie)
+               && zombie.mPosX <= board.GridToPixelX(LastColumnIndex, zombie.mRow) + 80f + RightEdgeSlack;
+    }
+
     // The plant's marker fired: every zombie on the lawn starts its rewind.
     public static void Begin(Board board)
     {
@@ -81,12 +92,7 @@ public static class ZombieWarp
         foreach (var entry in ZombieSnapshot.Items(board))
         {
             var zombie = entry.mItem;
-            if (zombie == null
-                || zombie.IsDeadOrDying()
-                || zombie.mMindControlled
-                || !CanBeWarped(zombie)
-                || IsWarping(zombie)
-                || zombie.mPosX > board.GridToPixelX(LastColumnIndex, zombie.mRow) + 80f + RightEdgeSlack)
+            if (!CanBeWarpedNow(board, zombie))
             {
                 continue;
             }
@@ -97,6 +103,39 @@ public static class ZombieWarp
         }
     }
 
+    // Hocus Crocus: one zombie is magicked to the ninth column. 'goneTicks' it is hidden, then it appears in the ninth column
+    // and walks on at once; it is not healed. The 'damage' is dealt when it vanishes.
+    public static void Teleport(Board board, Zombie zombie, int outTicks, int goneTicks, int damage)
+    {
+        if (board == null || !CanBeWarpedNow(board, zombie))
+        {
+            return;
+        }
+
+        ZombieEffects.Attach(zombie, new WarpEffect(
+            zombie.mPosX,
+            board.GridToPixelX(LastColumnIndex, zombie.mRow) + 80f + WarpInInset,
+            new WarpTimings(0, outTicks, goneTicks, 0, false, damage, false)), ZombieEffectAttach.KeepExisting);
+    }
+
+    // The leftmost zombie on the lawn that can be teleported (the one closest to the house), or null.
+    public static Zombie FindLeftmost(Board board)
+    {
+        Zombie best = null;
+        foreach (var entry in ZombieSnapshot.Items(board))
+        {
+            var zombie = entry.mItem;
+            if (!CanBeWarpedNow(board, zombie) || (best != null && zombie.mPosX >= best.mPosX))
+            {
+                continue;
+            }
+
+            best = zombie;
+        }
+
+        return best;
+    }
+
     public static void Rings(Zombie zombie, string clip)
     {
         var obj = zombie.mController?.gameObject;
@@ -105,6 +144,32 @@ public static class ZombieWarp
             ZombieClipEffect.SpawnAtWorld(RingsPrefab, obj.transform.position, RingsSeconds + 0.1f, clip);
         }
     }
+}
+
+// How long each phase of a warp lasts (game ticks), whether the zombie is made whole when it vanishes, and the damage it takes then.
+internal readonly struct WarpTimings
+{
+    public readonly int Delay;
+    public readonly int Out;
+    public readonly int Gone;
+    public readonly int In;
+    public readonly bool Heal;
+    public readonly int Damage;
+    public readonly bool Rings;
+
+    public WarpTimings(int delay, int outTicks, int gone, int inTicks, bool heal, int damage, bool rings)
+    {
+        Delay = delay;
+        Out = outTicks;
+        Gone = gone;
+        In = inTicks;
+        Heal = heal;
+        Damage = damage;
+        Rings = rings;
+    }
+
+    // Thyme Warp's rewind (PvZ2 ThymeWarpDefault, see the header comment of ZombieWarp).
+    public static readonly WarpTimings Rewind = new WarpTimings(ZombieWarp.DelayTicks, ZombieWarp.OutTicks, ZombieWarp.GoneTicks, ZombieWarp.InTicks, true, 0, true);
 }
 
 // One zombie's rewind: Delay -> Out -> Gone -> In (see the header comment), one step per game tick.
@@ -122,12 +187,18 @@ internal sealed class WarpEffect : ZombieEffect
     private int ticks;
     private float holdX;
     private readonly float warpInX;
+    private readonly WarpTimings timings;
     private readonly List<Renderer> hidden = new List<Renderer>();
 
-    public WarpEffect(float holdX, float warpInX)
+    public WarpEffect(float holdX, float warpInX) : this(holdX, warpInX, WarpTimings.Rewind)
+    {
+    }
+
+    public WarpEffect(float holdX, float warpInX, WarpTimings timings)
     {
         this.holdX = holdX;
         this.warpInX = warpInX;
+        this.timings = timings;
     }
 
     public override bool IsBlocking => true;
@@ -151,12 +222,15 @@ internal sealed class WarpEffect : ZombieEffect
         switch (phase)
         {
             case Phase.Delay:
-                if (ticks >= ZombieWarp.DelayTicks)
+                if (ticks >= timings.Delay)
                 {
                     phase = Phase.Out;
                     ticks = 0;
                     ZombiePushBack.Cancel(zombie);
-                    ZombieWarp.Rings(zombie, "warp_out");
+                    if (timings.Rings)
+                    {
+                        ZombieWarp.Rings(zombie, "warp_out");
+                    }
                 }
 
                 break;
@@ -170,11 +244,16 @@ internal sealed class WarpEffect : ZombieEffect
                     zombie.mButteredCounter = Math.Max(zombie.mButteredCounter, ZombieWarp.OutTicks + 5);
                 }
 
-                if (ticks >= ZombieWarp.OutTicks)
+                if (ticks >= timings.Out)
                 {
                     phase = Phase.Gone;
                     ticks = 0;
                     Cleanse(zombie);
+                    if (timings.Damage > 0 && !zombie.IsDeadOrDying())
+                    {
+                        zombie.TakeDamage(timings.Damage, DamageFlags.HitsShieldAndBody);
+                    }
+
                     holdX = warpInX + ZombieWarp.ParkDistance;
                     zombie.mPosX = holdX;
                     Hide(zombie);
@@ -184,21 +263,24 @@ internal sealed class WarpEffect : ZombieEffect
 
             case Phase.Gone:
                 zombie.mPosX = holdX;
-                if (ticks >= ZombieWarp.GoneTicks)
+                if (ticks >= timings.Gone)
                 {
                     phase = Phase.In;
                     ticks = 0;
                     holdX = warpInX;
                     zombie.mPosX = holdX;
                     Show();
-                    ZombieWarp.Rings(zombie, "warp_in");
+                    if (timings.Rings)
+                    {
+                        ZombieWarp.Rings(zombie, "warp_in");
+                    }
                 }
 
                 break;
 
             case Phase.In:
                 zombie.mPosX = holdX;
-                if (ticks >= ZombieWarp.InTicks)
+                if (ticks >= timings.In)
                 {
                     Done = true;
                 }
@@ -210,6 +292,22 @@ internal sealed class WarpEffect : ZombieEffect
     // PvZ2's WarpZombieHP 1: full health. Armour that is still there is restored too; armour that was already lost stays lost
     // (the wiki: "will not restore armor if a zombie already lost it"). ConditionsRemovedByWarping: the slows, stalls and stuns go.
     private void Cleanse(Zombie zombie)
+    {
+        if (timings.Heal)
+        {
+            Heal(zombie);
+        }
+
+        zombie.RemoveButter();
+        zombie.RemoveColdEffects();
+        zombie.mChilledCounter = 0;
+        if (zombie.mIceTrapCounter > 0)
+        {
+            zombie.RemoveIceTrap();
+        }
+    }
+
+    private static void Heal(Zombie zombie)
     {
         zombie.mBodyHealth = zombie.mBodyMaxHealth;
         if (zombie.mHelmHealth > 0)
@@ -225,14 +323,6 @@ internal sealed class WarpEffect : ZombieEffect
         if (zombie.mFlyingHealth > 0)
         {
             zombie.mFlyingHealth = zombie.mFlyingMaxHealth;
-        }
-
-        zombie.RemoveButter();
-        zombie.RemoveColdEffects();
-        zombie.mChilledCounter = 0;
-        if (zombie.mIceTrapCounter > 0)
-        {
-            zombie.RemoveIceTrap();
         }
     }
 

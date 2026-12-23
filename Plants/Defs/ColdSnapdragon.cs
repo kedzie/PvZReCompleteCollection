@@ -125,7 +125,7 @@ public class ColdSnapdragonBehaviorController : CustomPlantBehaviorController
     // files; see PlantEffectSpawner) when both are placed on the same tile. Its clip is 36 frames at the PAM's own 24 fps
     // = 1.5 s. The tile centre the art is drawn for is the plant's own x plus whole tiles.
     private const float IceDx = -8f;
-    private const float IceDyDown = 99f;
+    private const float IceDyDown = 105f;   // was 99: the plant's art anchor moved 6 art px up when its ground line was re-pinned
     private const float IceLifetimeSeconds = 1.65f;
 
     private int ticksSinceBreath = BreathCooldownTicks - FirstBreathTicks;

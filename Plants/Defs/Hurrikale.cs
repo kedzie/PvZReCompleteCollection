@@ -71,7 +71,7 @@ public class HurrikaleDefinition : CustomPlantDefinition
 // BlowDuration 3 s, ChillDuration 8 s, "pushes all zombies in its lane back about 5 tiles and chills them". Here every
 // zombie of the plant's lane on the lawn slides 5 tiles back over 3 seconds (ZombiePushBack, which stops at the right
 // edge) and is chilled (Replanted's chill, 10 s). Permanently airborne zombies (balloons) are blown clean away like the
-// native Blover does it (mBlowingAway = true), not pushed. Zombies that walk into the lane during the three seconds are not caught.
+// native Blover does it (mBlowingAway = true) in ALL lanes, not just the plant's own, and not pushed. Zombies that walk into the lane during the three seconds are not caught.
 [RegisterTypeInIl2Cpp]
 public class HurrikaleBehaviorController : CustomPlantBehaviorController
 {
@@ -139,6 +139,37 @@ public class HurrikaleBehaviorController : CustomPlantBehaviorController
         Blow();
     }
 
+    // The native Blover (Plant.DoSpecial) sets Board.mFogBlownCountDown to 4000 ticks (~40 s): Board.UpdateFog then pushes the fog back and
+    // lets it creep in again afterwards. Harmless on a stage without fog. The PvZ2 wiki does not give Hurrikale this; it was asked for as "like
+    // the Blover", and it is the same gale.
+    private const int FogBlownTicks = 4000;
+
+    // Diagnostic, one line a second for 12 s after a blow: does the fog offset move on its own once the blown countdown is set, or does the
+    // native Blover also push it (so that this has to do it too)? A coroutine, not a per-tick hook.
+    // The game's own fog code clears the fog around a Plantern with this private Board method; a size big enough for the whole lawn does the
+    // same for the gale. Reflection, since the interop does not expose it.
+    private const int FogClearSize = 12;
+    private static System.Reflection.MethodInfo clearFogMethod;
+
+    private static string TryClearFog(Board board, Plant plant)
+    {
+        try
+        {
+            clearFogMethod ??= typeof(Board).GetMethod("ClearFogAroundPlant", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            if (clearFogMethod == null)
+            {
+                return "method not found";
+            }
+
+            clearFogMethod.Invoke(board, new object[] { plant, FogClearSize });
+            return "ok";
+        }
+        catch (Exception exception)
+        {
+            return "failed: " + (exception.InnerException?.Message ?? exception.Message);
+        }
+    }
+
     private void Blow()
     {
         if (Board == null)
@@ -146,24 +177,30 @@ public class HurrikaleBehaviorController : CustomPlantBehaviorController
             return;
         }
 
+        // Like the Blover: the countdown keeps the fog from coming back, and the cells have to be cleared (the countdown alone moves nothing).
+        Board.mFogBlownCountDown = Math.Max(Board.mFogBlownCountDown, FogBlownTicks);
+        TryClearFog(Board, Plant);
+
         foreach (var entry in ZombieSnapshot.Items(Board))
         {
             var zombie = entry.mItem;
-            if (zombie == null
-                || zombie.IsDeadOrDying()
-                || zombie.mMindControlled
-                || zombie.mRow != Plant.mRow
-                || !CanBeBlown(zombie)
-                || zombie.mPosX > Board.GridToPixelX(LastColumnIndex, zombie.mRow) + RightEdgeSlack)
+            if (zombie == null || zombie.IsDeadOrDying() || zombie.mMindControlled || !CanBeBlown(zombie))
             {
                 continue;
             }
 
-            // Permanently airborne zombies (balloons) are blown clean away, exactly as the native Blover does it
-            // (Plant.BlowAwayFliers sets this flag on every flier; the zombie then drifts off by itself).
+            // Permanently airborne zombies (balloons) are blown clean away in EVERY lane, exactly as the native Blover does it
+            // (Plant.BlowAwayFliers sets this flag on every flier on the board; the zombie then drifts off by itself).
             if (zombie.IsFlying() || zombie.mZombieType == ZombieType.Balloon)
             {
                 zombie.mBlowingAway = true;
+                continue;
+            }
+
+            // Everything else is pushed back only in the plant's own lane, and only once it is on the lawn.
+            if (zombie.mRow != Plant.mRow
+                || zombie.mPosX > Board.GridToPixelX(LastColumnIndex, zombie.mRow) + RightEdgeSlack)
+            {
                 continue;
             }
 

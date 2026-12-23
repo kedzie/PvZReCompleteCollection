@@ -148,7 +148,7 @@ public class UltomatoBehaviorController : CustomPlantBehaviorController
     // Where the beam leaves the plant, in board pixels from its origin (the feet-centre): a little to the right of the middle,
     // at the height of the tomato's face, which grows with the stage. Tune by eye in game.
     private const float MouthDx = 25f;
-    private static readonly float[] MouthDy = { 14f, 19f, 24f };
+    private static readonly float[] MouthDy = { 4f, 9f, 14f };
 
     // World units per board pixel at unit board scale (same GameAssembly constant ZombieClipEffect uses).
     private const float WorldPerBoardPixel = 2.82f;

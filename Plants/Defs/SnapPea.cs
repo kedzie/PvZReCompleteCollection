@@ -29,6 +29,9 @@ public class SnapPeaDefinition : CustomPlantDefinition
 
         m_entryStatus = ReloadedEntryStatus.Ready;
 
+        // Burrows into real ground to chew: not on water / a lilypad (CoreLib Board_CanPlantAt_RequiresGround_Patch).
+        m_requiresGround = true;
+
         SetName("Snap Pea", false);
         SetDescription("Snap Pea burrows under the nearest zombie and swallows it whole. While it chews, it keeps the zombie's head, and when it is done it spits the head back at the next zombie in the lane.", false);
         SetTooltip("Eats one zombie, then spits its head at another.", false);
@@ -127,9 +130,24 @@ public class SnapPeaBehaviorController : CustomPlantBehaviorController
     private const float HalfTile = 40f;
 
     // Same nudge FirePeashooter / Peapod / Primal Peashooter use (identical PvZ2 spawn offset, 35/-32). Tune by eye in game.
-    private const float MouthHeightOffset = 23f;
+    private const float MouthHeightOffset = 27f;   // was 23: the art's ground line was re-pinned to the resting pose (11 art px = 4 board px lower)
 
     private State state = State.Idle;
+
+    // Burrowed (sunk at home, then the stem under the zombie) the plant is underground: a zombie's pea / cabbage / lobbed shot flies
+    // over it instead of hitting it. Backs CoreLib's Projectile.FindCollisionTargetPlant postfix. While chewing / spitting the plant has
+    // grown back at home and is a normal target again.
+    public override bool CanBeHitByProjectiles()
+    {
+        return state != State.Burrowing && state != State.Biting;
+    }
+
+    // Same rule for zombies: while she is underground they walk past her tile instead of chewing her (CoreLib's Zombie.CanTargetPlant
+    // patch). Back to a normal target once she has grown back to chew.
+    public override bool CanBeTargetedBy(ZombieAttackType attackType)
+    {
+        return state != State.Burrowing && state != State.Biting;
+    }
     private int stateTicks;
     private int chewTicks;
     private bool hasZombie;

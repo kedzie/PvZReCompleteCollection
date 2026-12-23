@@ -172,6 +172,13 @@ public class CelerystalkerBehaviorController : CustomPlantBehaviorController
         return isFullyUp;
     }
 
+    // Hidden, he is out of the way of shots too: a Zombotany pea or a lobbed shot flies over him (CoreLib's Projectile.FindCollisionTargetPlant
+    // postfix). Same condition as zombies: a normal target only once he has finished standing up.
+    public override bool CanBeHitByProjectiles()
+    {
+        return isFullyUp;
+    }
+
     public override void OnLaunchCounterTriggered()
     {
         base.OnLaunchCounterTriggered();

@@ -32,10 +32,25 @@ public static class PlantEffectSpawner
         anchor = default;
         unit = 1f;
 
+        var anim = FindAnim(plant);
+        if (anim == null)
+        {
+            return false;
+        }
+
+        anchor = anim.position;
+        unit = anim.lossyScale.x;
+        return true;
+    }
+
+    // The skin's "anim" transform: the SpriteRenderer whose per-frame pivots are the plant's art anchor. A child of it is placed in art pixels
+    // from that anchor (its local units are art pixels, its lossy scale is one art pixel in world units) and follows the plant wherever it is.
+    public static Transform FindAnim(Plant plant)
+    {
         var controller = plant?.mController;
         if (controller == null)
         {
-            return false;
+            return null;
         }
 
         Transform anim = null;
@@ -59,14 +74,7 @@ public static class PlantEffectSpawner
             }
         }
 
-        if (anim == null)
-        {
-            return false;
-        }
-
-        anchor = anim.position;
-        unit = anim.lossyScale.x;
-        return true;
+        return anim;
     }
 
     // World offset from a plant's controller to the anchor of its skin (valid for the mod's own plants); apply it
