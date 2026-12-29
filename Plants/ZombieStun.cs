@@ -1,6 +1,6 @@
 using Il2CppReloaded.Gameplay;
 
-namespace PvZCompleteCollection.Plants;
+namespace PvZCompleteCollection2.Plants;
 
 // The game's own butter immobiliser, used as a "stun" by several plants (Stunion, Stallia, Tumbleweed, Chili Bean, Apple Mortar, Blockoli):
 // the zombie neither walks nor chews while Zombie.mButteredCounter runs, and may still be damaged. ApplyButter() is the native entry point

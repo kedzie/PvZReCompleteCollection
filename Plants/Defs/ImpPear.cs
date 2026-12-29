@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Imp Pear - PvZ2 plant (Ail-mint), checked against https://plantsvszombies.wiki.gg/wiki/Imp_Pear, PLANTPROPERTIES.json (ImpPearDefault)
 // and the ripped PAM (IMPEAR).

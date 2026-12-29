@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Thorn Whip - PvZ2 plant, checked against https://plantsvszombies.wiki.gg/wiki/Thorn_Whip and PLANTPROPERTIES.json (ThornWhipDefault) + the
 // ripped PAM (THORNWHIP, THORNWHIP_BACKEFFECTS, THORNWHIP_FRONTEFFECTS).

@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: three more Celery Stalkers on random free tiles. Built as said.
 [RegisterTypeInIl2Cpp]

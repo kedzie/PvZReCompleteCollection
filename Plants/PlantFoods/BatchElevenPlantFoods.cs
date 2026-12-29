@@ -1,8 +1,8 @@
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Plants.Behavior;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Plant Food of the 2027-01-01 plants. Each is the plant's own doing (its Feed method, with the numbers from its wiki page), so
 // the effect here only calls it: it does not hold the plant, which goes on updating. No Plant Food art of their own yet.

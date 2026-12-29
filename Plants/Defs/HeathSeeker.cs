@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Heath Seeker - PvZ2 plant (Spear-mint), checked against https://plantsvszombies.wiki.gg/wiki/Heath_Seeker, PLANTPROPERTIES.json
 // (HeathSeekerDefault) and the ripped PAMs (HEATHSEEKER, HEATHSEEKER_PROJECTILE / _HIT).

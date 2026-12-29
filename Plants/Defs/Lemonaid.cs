@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Lemon-Aid - PvZ2 plant, checked against https://plantsvszombies.wiki.gg/wiki/Lemonaid_(PvZ2) and
 // PLANTPROPERTIES.json (LemonaidDefault) + the ripped PAM (LEMONAID, LEMONAID_PROJECTILE, LEMONAID_EFFECTS).

@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Solar Tomato - PvZ2 plant (Enlighten-mint), checked against https://plantsvszombies.wiki.gg/wiki/Solar_Tomato, PLANTPROPERTIES.json
 // (SolarTomatoProps) and the ripped PAMs (SOLAR_TOMATO, SOLAR_TOMATO_EFFECT).

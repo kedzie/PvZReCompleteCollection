@@ -6,7 +6,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using PvZReCoreLib.Util;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants;
+namespace PvZCompleteCollection2.Plants;
 
 // What every ripped plant's definition does the same way: its numbers, its art, its effect prefabs.
 public static class PlantSetup

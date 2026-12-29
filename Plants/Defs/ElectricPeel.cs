@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Electric Peel - PvZ2 plant (Fila-mint), checked against https://plantsvszombies.wiki.gg/wiki/Electric_Peel, PLANTPROPERTIES.json
 // (ElectricPeelDefault) and the ripped PAMs (ELECTRICPEEL, ELECTRICPEEL_PROJECTILE).

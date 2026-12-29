@@ -11,7 +11,7 @@ using PvZReCoreLib.Content.Projectiles;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Goo Peashooter - PvZ2 plant (Ail-mint), checked against https://plantsvszombies.wiki.gg/wiki/Goo_Peashooter, PLANTPROPERTIES.json
 // (PoisonPeashooterDefault) and the ripped PAMs (GOOPEASHOOTER, GOOPEASHOOTER_PROJECTILES).

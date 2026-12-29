@@ -9,7 +9,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Turkey-pult - PvZ2 plant (Arma-mint), checked against https://plantsvszombies.wiki.gg/wiki/Turkey-pult, PLANTPROPERTIES.json
 // (TurkeypultDefault) and the ripped PAMs (TURKEYPULT, TURKEYPULT_PROJECTILE / _HIT, TURKEYPULT_TURKEY).

@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Perfume-shroom - PvZ2 plant (Jurassic Marsh), checked against https://plantsvszombies.wiki.gg/wiki/Perfume-shroom and PLANTPROPERTIES.json
 // (PerfumeShroomDefault) + the ripped PAM (PERFSHROOM, PERFSHROOM_CLOUDS).

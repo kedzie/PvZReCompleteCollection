@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Parsnip - PvZ2 plant (Enforce-mint), checked against https://plantsvszombies.wiki.gg/wiki/Parsnip, PLANTPROPERTIES.json
 // (ParsnipDefault) and the ripped PAM (PARSNIP).

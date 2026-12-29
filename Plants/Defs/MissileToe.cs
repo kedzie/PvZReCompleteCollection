@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Missile Toe - PvZ2 premium plant (Feastivus 2016), checked against https://plantsvszombies.wiki.gg/wiki/Missile_Toe and PLANTPROPERTIES.json
 // (MissileToeDefault) + the ripped PAM (MISSILE_TOE, projectile + impact effects).

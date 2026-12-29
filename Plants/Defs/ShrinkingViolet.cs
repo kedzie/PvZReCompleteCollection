@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Shrinking Violet - PvZ2 plant (Enchant-mint), checked against https://plantsvszombies.wiki.gg/wiki/Shrinking_Violet,
 // PLANTPROPERTIES.json (ShrinkingVioletDefault) and the ripped PAM (SHRINKING_VIOLET).

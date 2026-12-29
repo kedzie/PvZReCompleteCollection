@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (a planting on stage three, ShooterPlantFoods): he explodes, 1800 damage to every zombie on the lawn, and is gone
 // (wiki: "grow to his maximum size and then proceed to self-destruct", 1800 in a 9x7 area).

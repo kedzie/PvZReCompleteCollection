@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Electric Currant - PvZ2 plant (Fila-mint), checked against https://plantsvszombies.wiki.gg/wiki/Electric_Currant, PLANTPROPERTIES.json
 // (ElectricCurrantDefault) and the ripped PAMs (ELECTRICCURRANT, ELECTRICCURRANT_GROUNDEFFECT_HORIZONTAL, ELECTRICCURRANT_HIT).

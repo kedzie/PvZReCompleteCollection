@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Rotobaga - PvZ2 plant (Appease-mint), checked against https://plantsvszombies.wiki.gg/wiki/Rotobaga, PLANTPROPERTIES.json
 // (XShotDefault) and the ripped PAMs (ROTORUTABAGA, ROTORUTABAGA_PROJECTILE1 / _HIT).

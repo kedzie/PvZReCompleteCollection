@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: jumps and bounces every zombie on screen back 1.25 tiles. Built as said
 // (bosses, Gargantuars and vehicles stay); the Pirate Seas water kill is not ported.

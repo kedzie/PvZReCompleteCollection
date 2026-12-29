@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Meteor Flower - PvZ2 plant (Pepper-mint), checked against https://plantsvszombies.wiki.gg/wiki/Meteor_Flower, PLANTPROPERTIES.json
 // (MeteorFlowerDefault) and the ripped PAMs (METEORFLOWER, METEORFLOWER_METEOR / _MOLTENPOOL / _FX).

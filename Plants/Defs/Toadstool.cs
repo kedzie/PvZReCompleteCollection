@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Toadstool - PvZ2 plant (Enlighten-mint), checked against https://plantsvszombies.wiki.gg/wiki/Toadstool, PLANTPROPERTIES.json
 // (ToadstoolDefault) and the ripped PAMs (TOADSTOOL, TOADSTOOL_TONGUE_*).

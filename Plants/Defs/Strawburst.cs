@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Strawburst - PvZ2 plant (Bombard-mint), checked against https://plantsvszombies.wiki.gg/wiki/Strawburst, PLANTPROPERTIES.json
 // (StrawburstDefault) and the ripped PAMs (STRAWBURST, STRAWBURST_PROJECTILES).

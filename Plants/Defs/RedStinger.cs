@@ -10,7 +10,7 @@ using PvZReCoreLib.Content.Projectiles;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Red Stinger - PvZ2 plant (Appease-mint), checked against https://plantsvszombies.wiki.gg/wiki/Red_Stinger_(PvZ2), PLANTPROPERTIES.json
 // (RedStingerDefault) and the ripped PAMs (REDSTINGER, REDSTINGER_PROJECTILE / _HIT).

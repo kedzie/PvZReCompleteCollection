@@ -3,7 +3,7 @@ using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Util;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants;
+namespace PvZCompleteCollection2.Plants;
 
 // Ripped art a plant moves itself: a thing it throws (FlyingArt), a thing it stretches between two points (LinkArt). Both
 // belong to the plant that made them (its controller holds them and drops them when it leaves the board); no projectile,

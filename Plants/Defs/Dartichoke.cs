@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Dartichoke - PvZ2 premium plant, checked against https://plantsvszombies.wiki.gg/wiki/Dartichoke and PLANTPROPERTIES.json /
 // PROJECTILETYPES.json (DartichokeLeafDefault / DartichokeLeafPerfect) + the ripped PAMs (DARTICHOKE, DARTICHOKE_PROJECTILE(_HIT),
