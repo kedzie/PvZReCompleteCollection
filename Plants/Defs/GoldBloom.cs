@@ -23,6 +23,9 @@ public class GoldBloomDefinition : CustomPlantDefinition
 
         m_entryStatus = ReloadedEntryStatus.Ready;
 
+        // Makes sun, and a Vasebreaker level has none: never in a vase.
+        m_notInVase = true;
+
         SetName("Gold Bloom", false);
         SetDescription("Gold Blooms produce a burst of sun all at once, then are gone.", false);
         SetTooltip("Gold Bloom gives an instant burst of sun.", false);

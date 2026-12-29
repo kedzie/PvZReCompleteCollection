@@ -15,6 +15,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: knocks nearby zombies back and sends two smaller copies down the lane (no
+// numbers). Built: two small copies of 300 each (guess).
 [RegisterTypeInIl2Cpp]
 public class GuacodileDefinition : CustomPlantDefinition
 {
@@ -300,6 +302,7 @@ public class GuacodileProjectileDefinition : CustomProjectileDefinition
         GuacodileProjectileType = m_projectileType;
 
         m_damage = 20;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Plant_Guacodile_Impact, first of its three variants.
@@ -387,6 +390,7 @@ public class GuacodileChompProjectileDefinition : CustomProjectileDefinition
         GuacodileChompProjectileType = m_projectileType;
 
         m_damage = 150;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
 

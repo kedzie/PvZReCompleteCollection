@@ -33,6 +33,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (the three-bulb giant bowler with 600 damage and a splash), the Appease-mint boost, level-ups (a bulb per level,
 // shorter recharge), Mastery, the data's mini-game version.
+//
+// Plant Food (planting it on itself): wiki: three plasma bulbs down the lane, only with a target, bouncing, 600 on
+// impact; then fully reloaded. Built as said with the large bulb and one bounce each.
 [RegisterTypeInIl2Cpp]
 public class BowlingBulbDefinition : CustomPlantDefinition
 {
@@ -217,6 +220,14 @@ public class BowlingBulbBehaviorController : CustomPlantBehaviorController
     }
 
     // A zombie of her lane ahead of her on the lawn (not hidden under water: Targetable covers what the ground reaches).
+    // All three bulbs back (after the Plant Food).
+    internal void ReloadAll()
+    {
+        Array.Clear(regrow, 0, regrow.Length);
+        cooldown = 0;
+        PlayAnimation(ReloadClips[2]);
+    }
+
     private bool ZombieInLane()
     {
         foreach (var entry in ZombieSnapshot.Get(Board))
@@ -311,6 +322,7 @@ public class BowlingBulbSmallProjectileDefinition : CustomProjectileDefinition
     {
         SmallProjectileType = m_projectileType;
         m_damage = 40;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetHitSfx(CompleteCollectionMod.BowlingBulbBundleId, BowlingBulbSounds.Impact);
         RegisterSkin(new SpriteRendererProjectileSkin()
@@ -336,6 +348,7 @@ public class BowlingBulbMediumProjectileDefinition : CustomProjectileDefinition
     {
         MediumProjectileType = m_projectileType;
         m_damage = 120;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetHitSfx(CompleteCollectionMod.BowlingBulbBundleId, BowlingBulbSounds.Impact);
         RegisterSkin(new SpriteRendererProjectileSkin()
@@ -361,6 +374,7 @@ public class BowlingBulbLargeProjectileDefinition : CustomProjectileDefinition
     {
         LargeProjectileType = m_projectileType;
         m_damage = 180;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetHitSfx(CompleteCollectionMod.BowlingBulbBundleId, BowlingBulbSounds.Impact);
         RegisterSkin(new SpriteRendererProjectileSkin()

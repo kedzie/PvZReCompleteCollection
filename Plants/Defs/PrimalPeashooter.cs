@@ -15,6 +15,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: five rock peas of 100 damage that push every zombie back (splash only from
+// level 10, not ported). Built as said; push 64 px. PvZ2's head plates are whatever its plantfood clip draws.
 [RegisterTypeInIl2Cpp]
 public class PrimalPeashooterDefinition : CustomPlantDefinition
 {
@@ -83,13 +85,13 @@ public class PrimalPeashooterBehaviorController : CustomPlantBehaviorController
     #region Variables
 
     // Same nudge FirePeashooter / Peapod / Mega Gatling use (identical PvZ2 spawn offset, 35/-32). Tune by eye in game.
-    private const float MouthHeightOffset = 23f;
+    internal const float MouthHeightOffset = 23f;
 
     // The rock pea art is anchored at its fixed lowest point, 68.5 art pixels below the ball's centre (from the
     // exported manifest: ball 988..1081, anchor 1103, centre 1034.5), and one board pixel is 2.82 world units, so
     // to put the ball's centre where a native pea's is, the anchor goes 68.5 / 2.82 = 24 board pixels lower (Y grows
     // downward in this engine). Tune by eye in game.
-    private const float RockPeaAnchorDrop = 24f;
+    internal const float RockPeaAnchorDrop = 37f;   // measured 2026-12-23: level with the mouth
 
     #endregion
 
@@ -179,6 +181,7 @@ public class PrimalPeaProjectileDefinition : CustomProjectileDefinition
 
         // PvZ2: pea 20, rock pea 50.
         m_damage = 50;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Plant_Peapod_Impact_Nitro, first variant.
@@ -257,7 +260,7 @@ public class PrimalPeaBehaviorController : CustomProjectileBehaviorController
     }
 
     // Heavy zombies and the like do not move for a pea.
-    private static bool CanBeShoved(Zombie zombie)
+    internal static bool CanBeShoved(Zombie zombie)
     {
         if (zombie.IsDeadOrDying())
         {

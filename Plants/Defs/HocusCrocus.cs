@@ -32,6 +32,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (up to three zombies at once), the Enchant-mint boost, level-ups, Mastery, her voice line ("Hocus!") unless
 // it is in the PAM (it is baked from there, not played from code).
+//
+// Plant Food (planting it on itself): wiki: teleports several of the leftmost zombies back to the start (count by
+// level). Built: 4 (guess).
 [RegisterTypeInIl2Cpp]
 public class HocusCrocusDefinition : CustomPlantDefinition
 {

@@ -15,6 +15,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki gives no description; PvZ2 data 3.1 s. Built: 20 normal lemons (damage and
+// knock-back as usual) over the clip; the count is a guess.
 [RegisterTypeInIl2Cpp]
 public class SourshotDefinition : CustomPlantDefinition
 {
@@ -83,12 +85,12 @@ public class SourshotBehaviorController : CustomPlantBehaviorController
     #region Variables
 
     // Same nudge Primal Peashooter / Peapod / Mega Gatling use (identical PvZ2 spawn offset). Tune by eye in game.
-    private const float MouthHeightOffset = 23f;
+    internal const float MouthHeightOffset = 23f;
 
     // The lemon art is anchored at its fixed lowest point, 24.5 art pixels below the lemon's centre (from the
     // exported manifest: centre 979.5, anchor 1004), and one board pixel is 2.82 world units, so the anchor goes
     // 24.5 / 2.82 = 8.7 board pixels lower to put the lemon's centre where a native pea's is. Tune by eye in game.
-    private const float LemonAnchorDrop = 8.7f;
+    internal const float LemonAnchorDrop = 29f;   // measured 2026-12-23: puts the shot level with the barrel
 
     #endregion
 
@@ -177,6 +179,7 @@ public class SourshotProjectileDefinition : CustomProjectileDefinition
         SourshotProjectileType = m_projectileType;
 
         m_damage = 20;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Plant_Peapod_Impact_Nitro, first variant.

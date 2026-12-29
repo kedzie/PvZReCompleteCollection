@@ -297,6 +297,8 @@ public class LavaGuavaBehaviorController : CustomPlantBehaviorController
         float left = Board.GridToPixelX(column, row) - TileWidth;
         float right = left + 3f * TileWidth;
 
+        ScorchoakBehaviorController.LightArea(Board, row - 1, row + 1, left, right);
+
         foreach (var entry in ZombieSnapshot.Get(Board))
         {
             if (!entry.Targetable || Math.Abs(entry.Row - row) > 1 || entry.Left >= right || entry.Right <= left)

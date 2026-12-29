@@ -29,6 +29,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (bashes and throws butter at the surrounding area), the Enforce-mint boost, level-ups, Mastery, the 3-pat
 // butter of the Plant Food, which side he bashes first.
+//
+// Plant Food (planting it on itself): wiki: hits everything within 3 tiles on its lane and throws up to 9 butters.
+// Built: 300 (guess) and nine butters of 8 s, each lobbed at its zombie.
 [RegisterTypeInIl2Cpp]
 public class HeadbutterLettuceDefinition : CustomPlantDefinition
 {

@@ -35,6 +35,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // poison plants produce sun as if the zombie had been killed normally", the Lawn of Doom stun (data: StunDuration 7 - the wiki's
 // description of the bean mentions no stun), level-ups, Mastery. The PAM has no attack clip and no sounds for him: he just
 // disappears when eaten, and the sun coins dropping are the show. The idle2 fidget and the Plant Food / tube clips are not imported.
+//
+// Plant Food (planting it on itself): wiki: turns yellow; the zombie that eats it burns and pays 0.75 sun per health.
+// Built as said (lasting, saved in mTargetX), with PvZ2's sun burst as it turns; the burning tint is not drawn.
 [RegisterTypeInIl2Cpp]
 public class SunBeanDefinition : CustomPlantDefinition
 {
@@ -46,6 +49,9 @@ public class SunBeanDefinition : CustomPlantDefinition
         m_subClass = PlantSubClass.Normal;
 
         m_entryStatus = ReloadedEntryStatus.Ready;
+
+        // Makes sun, and a Vasebreaker level has none: never in a vase.
+        m_notInVase = true;
 
         SetName("Sun Bean", false);
         SetDescription("Sun Bean is a snack with a secret. The zombie that eats him turns every bit of damage it takes into sun, up to 300 sun per bean: sweeten the zombie that is about to be blown up.", false);
@@ -135,7 +141,7 @@ public class SunBeanBehaviorController : CustomPlantBehaviorController
         }
 
         triggered = true;
-        ZombieSunBean.Attach(eater);
+        ZombieSunBean.Attach(eater, Plant.mTargetX == PlantFoods.SpecialPlantFoods.FedMarker);
 
         // He has been eaten: gone at once (the bite swallows him whole).
         Plant.Die();
@@ -218,7 +224,7 @@ public static class ZombieSunBean
     internal const int SmallSunCoin = 15;
 
     // The zombie has just eaten a bean. A second bean on the same zombie stacks.
-    public static void Attach(Zombie zombie)
+    public static void Attach(Zombie zombie, bool golden = false)
     {
         if (zombie == null)
         {
@@ -228,10 +234,11 @@ public static class ZombieSunBean
         if (ZombieEffects.TryGet<SunBeanEffect>(zombie, out var marked))
         {
             marked.Beans++;
+            marked.Golden |= golden;
             return;
         }
 
-        ZombieEffects.Attach(zombie, new SunBeanEffect { Beans = 1, LastHealth = TotalHealth(zombie) }, ZombieEffectAttach.KeepExisting);
+        ZombieEffects.Attach(zombie, new SunBeanEffect { Beans = 1, Golden = golden, LastHealth = TotalHealth(zombie) }, ZombieEffectAttach.KeepExisting);
     }
 
     internal static int TotalHealth(Zombie zombie)
@@ -257,6 +264,7 @@ public static class ZombieSunBean
 internal sealed class SunBeanEffect : ZombieEffect
 {
     public int Beans;
+    public bool Golden;      // the Plant Food bean: 0.75 sun a point
     public int LastHealth;
     private float owed;
     private int produced;
@@ -272,7 +280,7 @@ internal sealed class SunBeanEffect : ZombieEffect
         if (health < LastHealth)
         {
             int cap = ZombieSunBean.MaxSunPerBean * Beans;
-            float worth = (LastHealth - health) * ZombieSunBean.SunPerHitpoint * Beans;
+            float worth = (LastHealth - health) * (Golden ? 0.75f : ZombieSunBean.SunPerHitpoint) * Beans;
             owed = Math.Max(0f, Math.Min(owed + worth, cap - produced));
         }
 

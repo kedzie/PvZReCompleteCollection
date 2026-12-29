@@ -36,6 +36,7 @@ public class CompleteCollectionMod : MelonMod
     public static string ExplodeONutBundleId = "PvZCC_ExplodeONutAssets";
     public static string StalliaBundleId = "PvZCC_StalliaAssets";
     public static string MegaGatlingBundleId = "PvZCC_MegaGatlingAssets";
+    public static string PlantFoodBundleId = "PvZCC_PlantFoodAssets";
     public static string PrimalPotatoMineBundleId = "PvZCC_PrimalPotatoMineAssets";
     public static string PrimalPeashooterBundleId = "PvZCC_PrimalPeashooterAssets";
     public static string SnapdragonBundleId = "PvZCC_SnapdragonAssets";
@@ -88,6 +89,21 @@ public class CompleteCollectionMod : MelonMod
     public static string BowlingBulbBundleId = "PvZCC_BowlingBulbAssets";
     public static string LightningReedBundleId = "PvZCC_LightningReedAssets";
     public static string ButtercupBundleId = "PvZCC_ButtercupAssets";
+    public static string CornfettiPopperBundleId = "PvZCC_CornfettiPopperAssets";
+    public static string EMPeachBundleId = "PvZCC_EMPeachAssets";
+    public static string LemonaidBundleId = "PvZCC_LemonaidAssets";
+    public static string PerfumeShroomBundleId = "PvZCC_PerfumeShroomAssets";
+    public static string PhatBeetBundleId = "PvZCC_PhatBeetAssets";
+    public static string ThornWhipBundleId = "PvZCC_ThornWhipAssets";
+    public static string MagnifyingGrassBundleId = "PvZCC_MagnifyingGrassAssets";
+    public static string PyroakBundleId = "PvZCC_PyroakAssets";
+    public static string ZnakeLilyBundleId = "PvZCC_ZnakeLilyAssets";
+    public static string ZoybeanPodBundleId = "PvZCC_ZoybeanPodAssets";
+    public static string VoltSnapdragonBundleId = "PvZCC_VoltSnapdragonAssets";
+    public static string BananaBundleId = "PvZCC_BananaAssets";
+    public static string AkeeBundleId = "PvZCC_AkeeAssets";
+    public static string GrapeshotBundleId = "PvZCC_GrapeshotAssets";
+    public static string JackOLanternBundleId = "PvZCC_JackOLanternAssets";
 
     #endregion
 
@@ -125,6 +141,7 @@ public class CompleteCollectionMod : MelonMod
             RegistryBridge.RegisterAssetBundle(ExplodeONutBundleId, "Mods/CompleteCollection/pvzexplodeonutbundle");
             RegistryBridge.RegisterAssetBundle(StalliaBundleId, "Mods/CompleteCollection/pvzstalliabundle");
             RegistryBridge.RegisterAssetBundle(MegaGatlingBundleId, "Mods/CompleteCollection/pvzmegagatlingbundle");
+            Plants.PlantFoods.PlantFoodSet.Register();
             RegistryBridge.RegisterAssetBundle(PrimalPotatoMineBundleId, "Mods/CompleteCollection/pvzprimal_potatominebundle");
             RegistryBridge.RegisterAssetBundle(PrimalPeashooterBundleId, "Mods/CompleteCollection/pvzprimal_peashooterbundle");
             RegistryBridge.RegisterAssetBundle(SnapdragonBundleId, "Mods/CompleteCollection/pvzsnapdragonbundle");
@@ -177,6 +194,21 @@ public class CompleteCollectionMod : MelonMod
             RegistryBridge.RegisterAssetBundle(BowlingBulbBundleId, "Mods/CompleteCollection/pvzbowlingbulbbundle");
             RegistryBridge.RegisterAssetBundle(LightningReedBundleId, "Mods/CompleteCollection/pvzlightningreedbundle");
             RegistryBridge.RegisterAssetBundle(ButtercupBundleId, "Mods/CompleteCollection/pvzbuttercupbundle");
+            RegistryBridge.RegisterAssetBundle(CornfettiPopperBundleId, "Mods/CompleteCollection/pvzcornfettipopperbundle");
+            RegistryBridge.RegisterAssetBundle(EMPeachBundleId, "Mods/CompleteCollection/pvzempeachbundle");
+            RegistryBridge.RegisterAssetBundle(LemonaidBundleId, "Mods/CompleteCollection/pvzlemonaidbundle");
+            RegistryBridge.RegisterAssetBundle(PerfumeShroomBundleId, "Mods/CompleteCollection/pvzperfshroombundle");
+            RegistryBridge.RegisterAssetBundle(PhatBeetBundleId, "Mods/CompleteCollection/pvzphatbeetsbundle");
+            RegistryBridge.RegisterAssetBundle(ThornWhipBundleId, "Mods/CompleteCollection/pvzthornwhipbundle");
+            RegistryBridge.RegisterAssetBundle(MagnifyingGrassBundleId, "Mods/CompleteCollection/pvzmagnifying_grassbundle");
+            RegistryBridge.RegisterAssetBundle(PyroakBundleId, "Mods/CompleteCollection/pvzpyroakbundle");
+            RegistryBridge.RegisterAssetBundle(ZnakeLilyBundleId, "Mods/CompleteCollection/pvzznakelilybundle");
+            RegistryBridge.RegisterAssetBundle(ZoybeanPodBundleId, "Mods/CompleteCollection/pvzzoybeanpodbundle");
+            RegistryBridge.RegisterAssetBundle(VoltSnapdragonBundleId, "Mods/CompleteCollection/pvzvoltsnapdragonbundle");
+            RegistryBridge.RegisterAssetBundle(BananaBundleId, "Mods/CompleteCollection/pvzbananabundle");
+            RegistryBridge.RegisterAssetBundle(AkeeBundleId, "Mods/CompleteCollection/pvzakeebundle");
+            RegistryBridge.RegisterAssetBundle(GrapeshotBundleId, "Mods/CompleteCollection/pvzgrapeshotbundle");
+            RegistryBridge.RegisterAssetBundle(JackOLanternBundleId, "Mods/CompleteCollection/pvzjackolanternbundle");
 
         };
         
@@ -293,8 +325,30 @@ public class CompleteCollectionMod : MelonMod
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BowlingBulbDefinition>());
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<LightningReedDefinition>());
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ButtercupDefinition>());
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<CornfettiProjectileDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<CornfettiPopperDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<EMPeachDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<LemonaidDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<PerfumeShroomDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<PhatBeetDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ThornWhipDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<MagnifyingGrassDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ScorchoakDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ZnakeLilyDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ZoybeanPodDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<VoltSnapdragonDefinition>());
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<BananaProjectileDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BananaLauncherDefinition>());
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<AkeeProjectileDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<AkeeDefinition>());
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<GrapeProjectileDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<GrapeshotDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<JackOLanternDefinition>());
 
             ZombieCards.RegisterAll();
+
+            // Plants only other plants make. Last, so that they never shift another plant's SeedType (saved games).
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<InfinutShieldDefinition>());
         };
     }
     

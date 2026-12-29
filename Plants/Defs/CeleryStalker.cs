@@ -10,6 +10,7 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: three more Celery Stalkers on random free tiles. Built as said.
 [RegisterTypeInIl2Cpp]
 public class CelerystalkerDefinition : CustomPlantDefinition
 {

@@ -44,6 +44,8 @@ namespace PvZCompleteCollection.Plants.Defs;
 // The PAM has no sounds and no attack clip, so the plant plays nothing when he is eaten: he simply disappears and the effects
 // on the eater are the show. The idle fidget clips (idle2/idle3) are imported but never played from code (the game's own
 // idle refresh picks them).
+//
+// Plant Food (planting it on itself): wiki: up to 3 Chili Beans on random free tiles. Built as said.
 [RegisterTypeInIl2Cpp]
 public class ChiliBeanDefinition : CustomPlantDefinition
 {

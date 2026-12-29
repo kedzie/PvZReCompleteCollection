@@ -40,6 +40,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // Not ported: Plant Food (haunts the whole 4x3 area and resets her timer), the Pepper-mint boost (+60 per pulse, +200 per Plant Food tick),
 // level-ups, Mastery, the data's ghost OVERLAY effect (GHOSTPEPPER_OVERLAY). The swirling ghosts of GHOSTPEPPER_ATTACK_GHOSTS ARE drawn over each
 // zombie her pulse hits (ZombieClipEffect.SpawnHit on every pulse; size/position are untested). The idle2 fidgets, the Plant Food and tube clips are not imported.
+//
+// Plant Food (planting it on itself): wiki: haunts 4x3, 1120 over 3.5 s, and resets its time on the lawn. Built as
+// said.
 [RegisterTypeInIl2Cpp]
 public class GhostPepperDefinition : CustomPlantDefinition
 {
@@ -185,6 +188,16 @@ public class GhostPepperBehaviorController : CustomPlantBehaviorController
     public override bool CanBeSquished()
     {
         return false;
+    }
+
+    // The time on the lawn starts over (Plant Food).
+    internal void RefreshLife()
+    {
+        if (lifeTicks >= 0)
+        {
+            lifeTicks = 0;
+            fadeLevel = 0;
+        }
     }
 
     private static string Suffix(int level)
@@ -377,7 +390,7 @@ public class GhostPepperBehaviorController : CustomPlantBehaviorController
                 entry.Zombie.TakeDamage(damage.Value, DamageFlags.HitsShieldAndBody);
                 if (GhostPepperDefinition.GhostsPrefab != null)
                 {
-                    ZombieClipEffect.SpawnHit(entry.Zombie, GhostPepperDefinition.GhostsPrefab, GhostsSeconds, "animation");
+                    ZombieClipEffect.SpawnHitOnce(entry.Zombie, GhostPepperDefinition.GhostsPrefab, GhostsSeconds, "animation");
                 }
             }
         }

@@ -30,6 +30,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (a giant plasma ball that flings zombies and destroys grid items, 2500 damage to mechs and bosses, with the costumes'
 // lightning), the Fila-mint boost (twice as fast charge, +1000 damage), level-ups, Mastery.
+//
+// Plant Food (planting it on itself): wiki: one giant plasma ball that flings away most zombies and stops on mechanical
+// / Gargantuar / boss for 2500. Built as said, the flung zombies simply die; it does not destroy tombstones.
 [RegisterTypeInIl2Cpp]
 public class CitronDefinition : CustomPlantDefinition
 {
@@ -92,7 +95,7 @@ public class CitronBehaviorController : CustomPlantBehaviorController
 
     // Where the ball leaves the plant: the data's SpawnOffset {20, -20} puts it at his mouth, a little in front of and above his middle.
     // (+19: the art's ground line was re-pinned to his resting pose, so the art sits 55 art px = 19 board px lower than it did.)
-    private const float MouthHeightOffset = 29f;
+    internal const float MouthHeightOffset = 86f;   // measured 2026-12-23: the orb art hangs 48 board px above its pivot, 29 drew it over his head
 
     private const int CheckInterval = 5;
     private const int PoseCheckInterval = 50;
@@ -287,6 +290,7 @@ public class CitronProjectileDefinition : CustomProjectileDefinition
         CitronProjectileType = m_projectileType;
 
         m_damage = 800;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sound is code-driven (not in the PAM): Play_Plant_Future_Citron_Impact.

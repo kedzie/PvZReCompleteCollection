@@ -41,6 +41,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // Not ported: Plant Food (75 stunning giant peas), the Arma-mint boost, level-ups (the 50/150/... damage tiers and their larger
 // pea art - the tier2/tier3 clips are in the bundle, unused), Mastery, costumes (fire / napalm peas), the Chinese version's bouncing
 // pea. The pea's art is centred on the projectile by the importer (CenteredProjectilePivot).
+//
+// Plant Food (planting it on itself): wiki: 5 massive peas at the closest zombie of each lane, three times (75). Built
+// as said; 40 damage per massive pea is a guess.
 [RegisterTypeInIl2Cpp]
 public class SlingPeaDefinition : CustomPlantDefinition
 {
@@ -113,7 +116,7 @@ public class SlingPeaBehaviorController : CustomPlantBehaviorController
 
     // Where the peas leave, as a fraction of the plant's rect (the top of the plant).
     private const float MuzzleX = 0.55f;
-    private const float MuzzleY = 0.1f;
+    private const float MuzzleY = 0.64f;   // measured 2026-12-23: the top of the sling, not a tile above it
 
     private int cooldownTicks = InitialTicks;
     private int checkTick;
@@ -244,6 +247,7 @@ public class SlingPeaProjectileDefinition : CustomProjectileDefinition
 
         m_damage = 20;
         m_motionType = ProjectileMotion.Straight;
+        m_crashesIntoRoofSlope = false;   // flies over: the rising roof must not stop it
 
         // Impact sound (not in the PAM): Play_Splat, first variant.
         SetHitSfx(CompleteCollectionMod.SlingPeaBundleId, "assets/plantrip/slingpea/sounds/475957.ogg");

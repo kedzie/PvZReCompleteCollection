@@ -11,6 +11,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: rock armour that absorbs 8000, no protection from instant kills. Built as
+// said (health above the maximum).
 [RegisterTypeInIl2Cpp]
 public class PrimalWallnutDefinition : CustomPlantDefinition
 {

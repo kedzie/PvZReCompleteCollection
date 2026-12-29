@@ -10,6 +10,7 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: heals fully and attracts zombies in a 4x3 area. Built as said.
 [RegisterTypeInIl2Cpp]
 public class SweetPotatoDefinition : CustomPlantDefinition
 {

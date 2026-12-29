@@ -12,6 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: a large blast of fire over 3x3 ahead, 1800 damage. Built as said
+// (PlantFoods/SnapdragonPlantFood.cs).
 [RegisterTypeInIl2Cpp]
 public class SnapdragonDefinition : CustomPlantDefinition
 {
@@ -157,11 +159,12 @@ public class SnapdragonBehaviorController : CustomPlantBehaviorController
 
         // Tile 1 now, tile 2 after the delay.
         BurnZone(centerX, centerX + TileWidth);
+        ScorchoakBehaviorController.LightArea(Board, Plant.mRow - 1, Plant.mRow + 1, centerX, centerX + TilesDeep * TileWidth);
         damageLeft = centerX + TileWidth;
         damageRight = centerX + TilesDeep * TileWidth;
         secondTileCountdown = SecondTileDelayTicks;
 
-        SpawnFireArt();
+        SpawnFireArt(0f);
         BossBalls.MeltIceBall(Board, Plant.mRow);
     }
 
@@ -264,7 +267,14 @@ public class SnapdragonBehaviorController : CustomPlantBehaviorController
     // and the lane above and below when the board has them. Each copy is moved by that lane's distance from the
     // plant's lane (the board's own row positions, so a 6-lane pool level and the sloping roof are right) and sorts
     // with its own lane (like Jalapeno's flames).
-    private void SpawnFireArt()
+    // 'forward': board pixels further ahead than the normal breath (Plant Food draws a second copy one tile on).
+    internal void SpawnFireArt(float forward)
+    {
+        SpawnFire(Board, Plant, forward, 1);
+    }
+
+    // The breath's flames 'forward' board pixels ahead of a plant, over 'spread' lanes to each side.
+    internal static void SpawnFire(Board Board, Plant Plant, float forward, int spread)
     {
         var prefab = SnapdragonDefinition.FirePrefab;
         if (prefab == null || !PlantEffectSpawner.TryGetAnchor(Plant, out var anchor, out float unit))
@@ -280,7 +290,7 @@ public class SnapdragonBehaviorController : CustomPlantBehaviorController
         int column = Plant.mPlantCol;
         int rows = Board.GetNumRows();
 
-        for (int laneOffset = -1; laneOffset <= 1; laneOffset++)
+        for (int laneOffset = -spread; laneOffset <= spread; laneOffset++)
         {
             int row = plantRow + laneOffset;
             if (row < 0 || row >= rows)
@@ -293,7 +303,7 @@ public class SnapdragonBehaviorController : CustomPlantBehaviorController
             int sortingOrder = EffectSorting.For(row);
 
             PlantEffectSpawner.Spawn(prefab, anchor + new Vector3(0f, laneShift, 0f), unit,
-                FireDx, FireDyDown, sortingOrder, FireLifetimeSeconds);
+                FireDx + forward * worldPerPixel / unit, FireDyDown, sortingOrder, FireLifetimeSeconds);
         }
     }
 

@@ -31,6 +31,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // Not ported: Plant Food (the three-blow combo, 500 damage, and the shockwaves in three directions), the "instantly destroys grid
 // items, barrels and stones" rule (the grid items here are not the ones he is meant to smash), the Enforce-mint boost, level-ups,
 // Mastery, and the data's separate hit-rect for each shockwave. The idle2 fidget and the Plant Food / tube clips are not imported.
+//
+// Plant Food (planting it on itself): wiki: three slams of rising damage, shockwaves in three directions on the last
+// (no numbers). Built: 300 / 600 / 900 and a 300 shockwave down three lanes (guesses).
 [RegisterTypeInIl2Cpp]
 public class HammeruitDefinition : CustomPlantDefinition
 {

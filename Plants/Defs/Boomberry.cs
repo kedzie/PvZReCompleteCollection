@@ -36,6 +36,10 @@ namespace PvZCompleteCollection.Plants.Defs;
 // Not ported: Plant Food (a blanket of berries), the Arma-mint boost, level-ups, Mastery, the mini-berries (above). The idle2 fidget and the
 // tube pose are not imported. The launch sound is a PlaySound event baked from the PAM; the impact sound (the explosion's
 // Play_Plant_BoomBerry_Explosion) is code-driven (SetHitSfx). The muzzle (top middle of the plant) and the lob's apex (220 px above the line) are GUESSES from the art.
+//
+// Plant Food (planting it on itself): wiki: several projectiles that blanket the target column with explosive berries
+// (no numbers). Built: three volleys at the zombies of the farthest zombie's column, each berry doing its normal
+// damage, splash and stun.
 [RegisterTypeInIl2Cpp]
 public class BoomberryDefinition : CustomPlantDefinition
 {
@@ -289,6 +293,7 @@ public class BoomberryProjectileDefinition : CustomProjectileDefinition
 
         m_damage = BaseDamage;
         m_motionType = ProjectileMotion.Straight;
+        m_crashesIntoRoofSlope = false;   // flies over: the rising roof must not stop it
 
         // Impact sound: the PAM's explosion plays Play_Plant_BoomBerry_Explosion (first variant 846197592); the data's own impact event
         // (Play_Plant_PepperPult_Impact) resolves to nothing in this plant's bank. Code-driven, as for every projectile hit.

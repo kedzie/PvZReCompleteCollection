@@ -11,6 +11,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: three big suns, 225. Built: 225 as four 50 coins and one 25 (Replanted has
+// no 75 coin).
 [RegisterTypeInIl2Cpp]
 public class PrimalSunflowerDefinition : CustomPlantDefinition
 {
@@ -27,6 +29,9 @@ public class PrimalSunflowerDefinition : CustomPlantDefinition
         m_subClass = PlantSubClass.Shooter;
 
         m_entryStatus = ReloadedEntryStatus.Ready;
+
+        // Makes sun, and a Vasebreaker level has none: never in a vase.
+        m_notInVase = true;
 
         SetName("Primal Sunflower", false);
         SetDescription("Primal Sunflowers are a little pricier than ordinary Sunflowers, but they make noticeably more sun.", false);

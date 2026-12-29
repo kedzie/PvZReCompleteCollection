@@ -12,6 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: jumps and bounces every zombie on screen back 1.25 tiles. Built as said
+// (bosses, Gargantuars and vehicles stay); the Pirate Seas water kill is not ported.
 [RegisterTypeInIl2Cpp]
 public class SpringBeanDefinition : CustomPlantDefinition
 {

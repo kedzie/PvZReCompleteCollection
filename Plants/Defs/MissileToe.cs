@@ -32,6 +32,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // GUESS: the 1200 damage reaches the whole 3x3 (the data has no separate splash number; the wiki says Banana-like and the almanac says "causes a
 // small explosion around the impact area"). Check in game.
 // Not ported: Plant Food (four cold blasts at random targets), the Winter-mint boost (+2000 damage, +7 s freeze), tap targeting, level-ups, Mastery.
+//
+// Plant Food (planting it on itself): wiki: four cold blasts at random targets. Built as said with its own missile and
+// blast.
 [RegisterTypeInIl2Cpp]
 public class MissileToeDefinition : CustomPlantDefinition
 {
@@ -237,7 +240,12 @@ public class MissileToeBehaviorController : CustomPlantBehaviorController
     private void Launch()
     {
         launched = true;
+        LaunchAt(aimX, aimY, aimRow);
+    }
 
+    // One shot falling on a board point (also the Plant Food's).
+    internal void LaunchAt(float aimX, float aimY, int aimRow)
+    {
         var projectile = SpawnProjectile(MissileToeProjectileDefinition.MissileProjectileType);
         projectile.mRow = aimRow;
         projectile.mDamageRangeFlags = (DamageRangeFlags)0;
@@ -288,6 +296,7 @@ public class MissileToeProjectileDefinition : CustomProjectileDefinition
 
         m_damage = 1200;
         m_motionType = ProjectileMotion.Straight;
+        m_crashesIntoRoofSlope = false;   // flies over: the rising roof must not stop it
 
         // The blast's sound (not in the PAM): Play_Plant_MissileToe_Impact; the build prints the ready-made line.
         SetHitSfx(CompleteCollectionMod.MissileToeBundleId, "assets/plantrip/missile_toe/sounds/247327551.ogg");

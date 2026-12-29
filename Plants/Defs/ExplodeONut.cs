@@ -13,6 +13,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: armour of 3000 or one Gargantuar smash, plus an extra explosion when it is
+// eaten off. Built as said.
 [RegisterTypeInIl2Cpp]
 public class ExplodeONutDefinition : CustomPlantDefinition
 {
@@ -173,6 +175,12 @@ public class ExplodeONutBehaviorController : CustomPlantBehaviorController
 
         exploded = true;
 
+        Blast();
+    }
+
+    // The explosion itself (also the lost Plant Food armour's, which does not spend the nut).
+    internal void Blast()
+    {
         var plantRect = Plant.GetPlantRect();
         float centerX = plantRect.x + plantRect.width / 2f;
         float centerY = plantRect.y + plantRect.height / 2f;

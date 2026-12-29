@@ -12,6 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: drags the strongest grounded zombie on the lawn under (only 600 against
+// Gargantuar / machines), keeps its stamens. Built as said.
 [RegisterTypeInIl2Cpp]
 public class GrimroseDefinition : CustomPlantDefinition
 {

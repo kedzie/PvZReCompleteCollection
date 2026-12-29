@@ -11,6 +11,14 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: full health and a force field in front of him that blocks all lanes; it
+// absorbs 10000 damage in total or seven Gargantuar smashes, stops flying zombies like a Tall-nut, only one can stand on
+// each column, it is an entity of its own (zombies that get past can still eat the nut) and it vanishes if the projector
+// is destroyed. PvZ2 data (GridItem "HoloShieldDefault"): tall, Hitpoints 10000, no regeneration, the art
+// POPANIM_EFFECTS_INFINUT_PLANTFOOD_SHIELD (switch on, idle, two damaged looks; no sounds, no break clip). Built: a
+// segment plant in every lane of his column (InfinutShield.cs, a CoreLib Shield plant) sharing one health of 10000 kept in
+// his Plant.mTargetX, no time limit, a smash takes a seventh.
+// Guessed: a Zomboni or catapult wrecks itself on it for the price of a smash (PvZ2 has neither).
 [RegisterTypeInIl2Cpp]
 public class InfinutDefinition : CustomPlantDefinition
 {
@@ -20,6 +28,10 @@ public class InfinutDefinition : CustomPlantDefinition
     // being chewed down to 0 sends it to its spent state instead of removing it: see InfinutBehaviorController and the
     // Plant.Die patch below. A smash or a flatten still kills it, like any other nut.
     public const int HitPoints = 2000;
+
+    // PvZ2 HoloShieldDefault Hitpoints; the wiki's seven Gargantuar smashes.
+    public const int FieldHitPoints = 10000;
+    public const int FieldSmashDamage = (FieldHitPoints + 6) / 7;
 
     public InfinutDefinition(IntPtr pointer) : base(pointer)
     {
@@ -78,7 +90,8 @@ public class InfinutDefinition : CustomPlantDefinition
 // "damage" -> "damage2" (loop, picked by health in thirds, like the other nuts). When the hologram is spent: "die"
 // (flickers out) -> "projector_idle" (loops: only the projector is left) -> [after PvZ2's 15 s] "recover" (switches
 // back on) -> "idle". The Animator chains do the exits (PvZBundleBuilder, case "infinut"); the code only starts the
-// clips that have to wait.
+// clips that have to wait. "idle" itself is never asked for (the engine throws on it): a nut that is healthy again
+// (regeneration, first aid, Plant Food) plays "recover", which leads there.
 //
 // While spent the plant is still alive on the board with full health, but zombies cannot target it (CanBeTargetedBy,
 // as for the hidden Celery Stalker), so they walk past the projector; a Zomboni can still break it. Every delay is counted in game ticks (this
@@ -95,7 +108,8 @@ public class InfinutBehaviorController : CustomPlantBehaviorController
         Recovering,
     }
 
-    private static readonly string[] TierClips = { "idle", "damage", "damage2" };
+    // Tier 0 is healthy: "recover" (the hologram switching back on) exits to idle.
+    private static readonly string[] TierClips = { "recover", "damage", "damage2" };
 
     // Replanted runs ~100 ticks a second at normal speed.
     // PvZ2 DelayBeforeRecoverFromDeath 15 s: how long only the projector is there.
@@ -121,6 +135,7 @@ public class InfinutBehaviorController : CustomPlantBehaviorController
     private int shownTier;
     private int lastHealth = -1;
     private int lastDamageTick;
+    private int switchedOnTick;
 
     #endregion
 
@@ -149,6 +164,76 @@ public class InfinutBehaviorController : CustomPlantBehaviorController
     public override bool CanBeTargetedBy(ZombieAttackType attackType)
     {
         return state == State.Whole || attackType == ZombieAttackType.DriveOver;
+    }
+
+    // The Plant Food force field: a segment plant in every lane of this column (InfinutShield.cs). Plant.mTargetX is the
+    // field's health, which the segments read and wear down; 0 or unset = no field.
+    private bool HasField => Plant.mTargetX > 0 && Plant.mTargetX <= InfinutDefinition.FieldHitPoints;
+
+    // Plant Food, at once: full health, and a spent one switches back on.
+    public void Restore()
+    {
+        Plant.mPlantHealth = FullHealth;
+        lastHealth = -1;
+        if (state == State.Spent)
+        {
+            state = State.Recovering;
+            stateTicks = 0;
+            shownTier = 0;
+            PlayAnimation("recover");
+        }
+    }
+
+    // Plant Food: a fresh force field on this column. Only one can stand there, so any other Infi-nut's is switched off.
+    public void RaiseField()
+    {
+        foreach (var other in Board.m_plants.m_list)
+        {
+            var plant = other?.mItem;
+            if (plant != null && !plant.mDead && plant.mPlantCol == Plant.mPlantCol && plant.mSeedType == Plant.mSeedType
+                && plant.Pointer != Plant.Pointer && plant.mTargetX > 0)
+            {
+                plant.mTargetX = 0;
+            }
+        }
+
+        Plant.mTargetX = InfinutDefinition.FieldHitPoints;
+
+        for (int row = 0; row < Board.GetNumRows(); row++)
+        {
+            // A lane that still has its segment keeps it.
+            if (Board.mPlantRow[row] != PlantRowType.Dirt
+                && PlantTiles.Find(Board, Plant.mPlantCol, row, InfinutShieldDefinition.PlantSeedType) == null)
+            {
+                PlantTiles.Spawn(Board, Plant.mPlantCol, row, InfinutShieldDefinition.PlantSeedType);
+            }
+        }
+    }
+
+    // The field goes at once with its projector.
+    public void DropField()
+    {
+        if (!HasField)
+        {
+            return;
+        }
+
+        Plant.mTargetX = 0;
+        var segments = new List<Plant>();
+        foreach (var item in Board.m_plants.m_list)
+        {
+            var plant = item.mItem;
+            if (plant != null && !plant.mDead && plant.mPlantCol == Plant.mPlantCol
+                && plant.mSeedType == InfinutShieldDefinition.PlantSeedType)
+            {
+                segments.Add(plant);
+            }
+        }
+
+        foreach (var segment in segments)
+        {
+            segment.Die();
+        }
     }
 
     public override void PostPlantUpdate()
@@ -217,16 +302,34 @@ public class InfinutBehaviorController : CustomPlantBehaviorController
         if (tier != shownTier)
         {
             shownTier = tier;
-            PlayAnimation(TierClips[tier]);
+            ShowTier();
             return;
         }
 
         // The game's own idle calls and other state changes can knock the Animator off the pose; put it back.
-        // Not while the intro or the recovery clip is still on its way to idle.
-        if (ticks > IntroTicks && stateTicks > RecoverTicks && !IsCustomAnimationActive(TierClips[shownTier]))
+        // Not while the intro or a switch-on is still on its way to idle.
+        if (ticks <= IntroTicks || stateTicks <= RecoverTicks || ticks - switchedOnTick <= RecoverTicks)
         {
-            PlayAnimation(TierClips[shownTier]);
+            return;
         }
+
+        bool wrong = shownTier > 0
+            ? !IsCustomAnimationActive(TierClips[shownTier])
+            : IsCustomAnimationActive("damage") || IsCustomAnimationActive("damage2") || IsCustomAnimationActive("projector_idle");
+        if (wrong)
+        {
+            ShowTier();
+        }
+    }
+
+    private void ShowTier()
+    {
+        if (shownTier == 0)
+        {
+            switchedOnTick = ticks;
+        }
+
+        PlayAnimation(TierClips[shownTier]);
     }
 
     // The plant was chewed down to 0 (from the Plant.Die patch below). It does not leave the board: a whole one goes to
@@ -285,13 +388,14 @@ public class InfinutBehaviorController : CustomPlantBehaviorController
         shownTier = 0;
         lastHealth = -1;
         lastDamageTick = 0;
+        switchedOnTick = 0;
     }
 
     #endregion
 }
 
 // Plant.Die is the one way a plant leaves the board; a health of 0 or less means it was chewed down (a shovelled plant
-// still has its health and goes quietly, as for every other plant). An Infi-nut does not go: it is healed to full and
+// still has its health and goes quietly, as for every other plant, and takes its force field with it). An Infi-nut does not go: it is healed to full and
 // sent to its projector state (the same test Explode-o-nut uses for "destroyed"). Being smashed or flattened is NOT
 // survived: Plant.Squish does not touch the health, so it reaches Die with the health left and the plant goes, like
 // any other nut.
@@ -300,7 +404,8 @@ public class Infinut_PlantDie_Patch
 {
     public static bool Prefix(ref Plant __instance)
     {
-        if (__instance == null || __instance.mDead || __instance.mPlantHealth > 0)
+        if (__instance == null || __instance.mDead || __instance.mSeedType != InfinutDefinition.PlantSeedType
+            || __instance.mController == null || __instance.mController.gameObject == null)
         {
             return true;
         }
@@ -308,6 +413,12 @@ public class Infinut_PlantDie_Patch
         var controller = CustomPlantBehaviorController.GetFor(__instance)?.TryCast<InfinutBehaviorController>();
         if (controller == null)
         {
+            return true;
+        }
+
+        if (__instance.mPlantHealth > 0)
+        {
+            controller.DropField();
             return true;
         }
 

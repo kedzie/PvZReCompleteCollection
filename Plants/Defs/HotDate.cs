@@ -45,6 +45,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // pulses (above). The idle2 fidget is kept only as the "healed back to full" pose (see below), the Plant Food and tube clips are not
 // imported. His looping idle/damage clips carry an idle voice line on frame 1 in the PAM; it is NOT baked (it would repeat every loop
 // of every pose).
+//
+// Plant Food (planting it on itself): wiki: heals fully and attracts zombies in a 4x3 area, as Sweet Potato. Built as
+// said.
 [RegisterTypeInIl2Cpp]
 public class HotDateDefinition : CustomPlantDefinition
 {
@@ -256,6 +259,7 @@ public class HotDateBehaviorController : CustomPlantBehaviorController
         int row = Plant.mRow;
 
         Board.DoFwoosh(row);
+        ScorchoakBehaviorController.LightArea(Board, row, row, 0f, 900f);
         Board.ShakeBoard(3, -4);
         AppCore.GetService<IAudioService>().PlayFoley(FoleyType.JalapenoIgnite);
         BossBalls.MeltIceBall(Board, row);

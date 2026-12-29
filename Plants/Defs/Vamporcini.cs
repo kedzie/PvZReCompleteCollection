@@ -28,6 +28,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //  * Boss and scenery zombies are not drained (data DrainExcludelist); zombies she cannot hurt anyway (mind controlled) are left alone.
 //
 // Not ported: Plant Food (a permanent, cooldown-free drain), the Ail-mint boost, level-ups, Mastery, the Chinese version's bat swarm.
+//
+// Plant Food (planting it on itself): wiki: keeps attacking for good with no rest (Chinese version: armour). Built as
+// said, plus full health when fed.
 [RegisterTypeInIl2Cpp]
 public class VamporciniDefinition : CustomPlantDefinition
 {
@@ -179,7 +182,7 @@ public class VamporciniBehaviorController : CustomPlantBehaviorController
                     Drain(true);
                 }
 
-                if (phaseTicks >= DrainTicks)
+                if (phaseTicks >= DrainTicks && Plant.mTargetX != PlantFoods.SpecialPlantFoods.FedMarker)
                 {
                     phase = Phase.Resting;
                     phaseTicks = 0;

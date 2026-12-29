@@ -66,9 +66,9 @@ public class BombegranateDefinition : CustomPlantDefinition
     // The seed clusters it leaves behind are Bombegranates planted in a seed state (see BombegranateSeeds): they count as a layer
     // plant, so any plant may be planted on a tile that holds only seeds (the wiki: "these seeds can be planted on"), but a
     // Bombegranate the player plants is an ordinary plant.
-    public override bool IsLayerPlant(Plant plant)
+    public override TileLayer LayerOf(Plant plant)
     {
-        return BombegranateSeeds.IsSeed(plant);
+        return BombegranateSeeds.IsSeed(plant) ? TileLayer.Ground : TileLayer.Fill;
     }
 
     public override Type GetCustomBehaviorType()
@@ -243,7 +243,7 @@ public class BombegranateBehaviorController : CustomPlantBehaviorController
 // A seed is a real Bombegranate (Board.AddPlant) marked as a seed in the native Plant's mTargetX (a field nothing else uses for a
 // non-stackable plant, and one the game saves, so a seed survives save/load). Its controller then plays the seed clips instead of
 // the attack. The plants of a tile are native: the shovel, the sort order and the planting rules all work as for any plant, and
-// BombegranateDefinition.IsLayerPlant lets the player plant on a tile that holds only seeds.
+// a seed is in the Ground layer (BombegranateDefinition.LayerOf), so the player can plant on a tile that holds only seeds.
 public static class BombegranateSeeds
 {
     public const int SeedDamage = 200;
@@ -290,16 +290,13 @@ public static class BombegranateSeeds
                         continue;
                     }
 
-                    if (HasSeed(board, column, row))
+                    if (PlantTiles.Find(board, column, row, BombegranateDefinition.PlantSeedType, null, TileLayer.Ground) != null)
                     {
                         continue;
                     }
 
-                    var seed = board.AddPlant(column, row, BombegranateDefinition.PlantSeedType, SeedType.None, false, false);
-                    if (seed != null)
-                    {
-                        seed.mTargetX = SeedMarker;
-                    }
+                    PlantTiles.Spawn(board, column, row, BombegranateDefinition.PlantSeedType,
+                        seed => seed.mTargetX = SeedMarker);
                 }
             }
         }
@@ -307,25 +304,6 @@ public static class BombegranateSeeds
         {
             MelonLogger.Error($"[Bombegranate] seeds not placed: {e}");
         }
-    }
-
-    private static bool HasSeed(Board board, int column, int row)
-    {
-        if (board.m_plants == null)
-        {
-            return false;
-        }
-
-        foreach (var item in board.m_plants.m_list)
-        {
-            var other = item.mItem;
-            if (other != null && !other.mDead && other.mPlantCol == column && other.mRow == row && IsSeed(other))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     // The zombie of the seed's lane standing on it (or, when the seed is being chewed, the one within reach), nearest first.

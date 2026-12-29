@@ -30,6 +30,10 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (a giant coconut that pushes every zombie to the right edge and deals 1200 in a 3x3 at the end), the Arma-mint boost
 // (+1200 damage, 2 s reload), level-ups, Mastery, tap to fire.
+//
+// Plant Food (planting it on itself): wiki: a gigantic coconut that pushes every zombie to the right edge and deals
+// 1200 over 3x3 there; bursts early on obstacles. Built as said, bursting early on a big zombie (Gargantuar, Zomboni,
+// catapult, bobsled, boss); tombstones are passed. The coconut is the normal one drawn larger.
 [RegisterTypeInIl2Cpp]
 public class CoconutCannonDefinition : CustomPlantDefinition
 {
@@ -93,14 +97,15 @@ public class CoconutCannonBehaviorController : CustomPlantBehaviorController
     // Where the coconut's CENTRE should be, in board px below the tile's top: the PvZ2 data's SpawnOffset y of -10 is relative to the plant's
     // middle (a native pea sits at +23 for a data y of -32, i.e. middle = tile top + 55), so -10 -> 45; the barrel mouth in the ripped attack
     // frames is about 125 art px (44 board px) above the ground line, which agrees. 42 splits the difference.
-    private const float MuzzleHeightOffset = 42f;
+    internal const float MuzzleHeightOffset = 42f;
 
     // The coconut art is anchored far BELOW its centre (manifest pivot y -1.93 of a 102 px sprite = 248 art px = 88 board px at 2.82 world units a
     // board pixel; Pepperpult / Electric Peashooter use the same trick). The manifest value was not enough: a screenshot of the first fix attempt
     // (old build: origin at tile top - 7.5) showed the coconut's centre ~185 board px above the barrel mouth (cannon 255 art px = 195 screen px,
     // coconut ~395 screen px above the muzzle). So the origin has to go 7.5 + 185 = ~180 board px below the tile top in total; with the muzzle
     // centre at 42 that makes the drop 138. Played: 138 shot a bit too low, 113 was in the right row but still a bit low, 98 (-15) looked the same, so 68 (-30). Tune by eye.
-    private const float CoconutAnchorDrop = 68f;
+    // The skin is now drawn 1.6x, which scales the 88 px between anchor and centre to 141: 68 + 53 keeps the centre where it was.
+    internal const float CoconutAnchorDrop = 121f;
     private const float CoconutSpeed = 2.5f;
 
     private int reload;
@@ -241,6 +246,7 @@ public class CoconutCannonProjectileDefinition : CustomProjectileDefinition
         CoconutProjectileType = m_projectileType;
 
         m_damage = 900;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
 
@@ -257,6 +263,8 @@ public class CoconutCannonProjectileDefinition : CustomProjectileDefinition
             skinId = "CoconutCannonProjectile_Default",
             AssetBundleId = CompleteCollectionMod.CoconutCannonBundleId,
             SkinPrefabId = "assets/plantrip/coconutcannon/models/default/projectile/projectile.prefab",
+            // The art alone draws about pea-sized. The pivot gap scales with it: see CoconutAnchorDrop.
+            ScaleOverride = new Vector3(1.6f, 1.6f, 1f),
         });
     }
 

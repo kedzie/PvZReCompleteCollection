@@ -13,6 +13,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: three giant flaming peppers at random zombies, 10 direct + 300 + 50 splash
+// over 3x3. Built as said, with the normal pepper drawn larger.
 [RegisterTypeInIl2Cpp]
 public class PepperpultDefinition : CustomPlantDefinition
 {
@@ -178,6 +180,7 @@ public class PepperpultProjectileDefinition : CustomProjectileDefinition
         PepperpultProjectileType = m_projectileType;
 
         m_damage = 50;
+        m_crashesIntoRoofSlope = false;
         m_motionType = ProjectileMotion.Lobbed;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
 
@@ -231,6 +234,9 @@ public class PepperpultProjectileBehaviorController : CustomProjectileBehaviorCo
             DamageZombie(theZombie);
             SpawnHitEffect(customDef, theZombie);
         }
+
+        // The burning pepper lights a Scorchoak within a tile of where it lands.
+        ScorchoakBehaviorController.LightArea(Board, Projectile.mRow, Projectile.mRow, Projectile.mPosX - 80f, Projectile.mPosX + 80f);
 
         foreach (var entry in ZombieSnapshot.Items(Board))
         {

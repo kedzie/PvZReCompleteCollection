@@ -12,6 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: a powerful laser from its mouth, 1800 to every zombie caught in the row.
+// Built as said (PlantFoods/LaserBeanPlantFood.cs).
 [RegisterTypeInIl2Cpp]
 public class LaserBeanDefinition : CustomPlantDefinition
 {

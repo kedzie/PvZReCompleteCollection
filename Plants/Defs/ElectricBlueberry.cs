@@ -31,6 +31,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //  * "She will not attack destructible grid items"                             -> nothing to port.
 //
 // Not ported: Plant Food (a cloud that targets 3 zombies), the Fila-mint boost's target weights, the costume's shrink, level-ups, Mastery.
+//
+// Plant Food (planting it on itself): wiki: a quick thundercloud that strikes up to three zombies; PvZ2 data 5000, 500
+// against resistant ones, 1 s apart. Built as said.
 [RegisterTypeInIl2Cpp]
 public class ElectricBlueberryDefinition : CustomPlantDefinition
 {

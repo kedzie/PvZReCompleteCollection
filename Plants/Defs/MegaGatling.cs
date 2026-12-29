@@ -14,6 +14,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: a barrage of peas, then the gatling is upgraded to five peas a volley with
+// extra helmet stars. Built as said (PlantFoods/MegaGatlingPlantFood.cs).
 [RegisterTypeInIl2Cpp]
 public class MegaGatlingDefinition : CustomPlantDefinition
 {
@@ -88,8 +90,18 @@ public class MegaGatlingBehaviorController : CustomPlantBehaviorController
     // Food volley), but PvZ2 wiki: the plant "burst-fires 4 peas" normally, so the fifth event of a volley is ignored.
     private const int ShotsPerVolley = 4;
 
+    // After its Plant Food (PlantFoods/MegaGatlingPlantFood.cs) the plant fires 5 peas a volley for good and wears the
+    // starred helmet (idle_stage2 / attack_stage2). Kept in Plant.mTargetX, which a shooter does not use, so it is saved.
+    private const int UpgradedShotsPerVolley = 5;
+    internal const int UpgradedMarker = 4242;
+
+    private PlantSkinOverlay upgradedLook;
+
+    private bool Upgraded => Plant.mTargetX == UpgradedMarker;
+
     // PvZ2 wiki: every attack has a 2 % chance to be a spontaneous Plant Food one (a giant pea, GiantPeaDefault, 600 damage -
-    // thirty peas' worth). This mod has no Plant Food, so that 2 % chance rolls the first shot of a volley into a giant pea.
+    // thirty peas' worth). Here that 2 % chance rolls the first shot of a volley into a giant pea; the real Plant Food is
+    // PlantFoods/MegaGatlingPlantFood.cs.
     private const float GiantPeaChance = 0.02f;
 
     // Whether this volley's first shot is the giant pea (rolled when the volley starts).
@@ -98,10 +110,10 @@ public class MegaGatlingBehaviorController : CustomPlantBehaviorController
     // Same nudge FirePeashooter / Peapod use (identical PvZ2 spawn offset, 35/-32). Tune by eye in game.
     private const float MouthHeightOffset = 23f;
 
-    // The giant pea art is anchored at the BOTTOM of its (~90 px) ball, unlike the native pea. Y grows
-    // downward in this engine, so to put the ball's centre where a native pea's is, the anchor goes half
-    // a ball height lower. First-pass guess, tune by eye in game.
-    private const float GiantPeaAnchorDrop = 45f;
+    // The giant pea art is anchored at the BOTTOM of its (89 px) ball, unlike the native pea, so it starts lower: shot centre
+    // above ground = 66 - offset + 36 (sprite centre above pivot at the skin's 2x scale). The ball is ~63 board px, so its centre
+    // goes a little above the barrels (~35) -> offset 67 = 23 + 44.
+    private const float GiantPeaAnchorDrop = 44f;
 
     // Shots seen since the current volley started.
     private int shotsThisVolley;
@@ -131,7 +143,43 @@ public class MegaGatlingBehaviorController : CustomPlantBehaviorController
 
         shotsThisVolley = 0;
         giantThisVolley = UnityEngine.Random.value < GiantPeaChance;
+
+        // The upgraded look has its own attack clip (same five ExecuteAttack events); the plain one stays paused under it.
+        if (upgradedLook is { IsAlive: true })
+        {
+            upgradedLook.Play("attack");
+            return;
+        }
+
         PlayAnimation("attack");
+    }
+
+    public override void PostPlantUpdate()
+    {
+        base.PostPlantUpdate();
+
+        if (!Upgraded)
+        {
+            return;
+        }
+
+        if (upgradedLook is not { IsAlive: true })
+        {
+            if (!IsSkinApplied)
+            {
+                return;
+            }
+
+            upgradedLook = PlantSkinOverlay.Create(this, PlantFoods.PlantFoodSet.Prefab("megagatling_stage2"));
+        }
+
+        upgradedLook?.Sync();
+    }
+
+    internal void DropUpgradedLook()
+    {
+        upgradedLook?.Dispose();
+        upgradedLook = null;
     }
 
     public override void OnAnimationAttackEvent()
@@ -144,7 +192,7 @@ public class MegaGatlingBehaviorController : CustomPlantBehaviorController
             return;
         }
 
-        if (shotsThisVolley >= ShotsPerVolley)
+        if (shotsThisVolley >= (Upgraded ? UpgradedShotsPerVolley : ShotsPerVolley))
         {
             return;
         }
@@ -186,6 +234,7 @@ public class MegaGatlingBehaviorController : CustomPlantBehaviorController
     {
         base.Reset();
 
+        DropUpgradedLook();
         shotsThisVolley = 0;
         giantThisVolley = false;
     }
@@ -217,6 +266,7 @@ public class MegaGatlingGiantPeaDefinition : CustomProjectileDefinition
 
         // PvZ2: pea 20, giant pea 600.
         m_damage = 600;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Plant_Peapod_Impact_Nitro, first variant.
@@ -232,6 +282,8 @@ public class MegaGatlingGiantPeaDefinition : CustomProjectileDefinition
             skinId = "MegaGatlingGiantPea_Default",
             AssetBundleId = CompleteCollectionMod.MegaGatlingBundleId,
             SkinPrefabId = "assets/plantrip/megagatling/models/default/projectile/projectile.prefab",
+            // The art alone draws hardly bigger than a pea; twice that is about the size of the plant's head.
+            ScaleOverride = new Vector3(2f, 2f, 1f),
         });
     }
 
@@ -288,7 +340,7 @@ public class MegaGatlingGiantPeaBehaviorController : CustomProjectileBehaviorCon
             return;
         }
 
-        ZombieClipEffect.SpawnHit(theZombie, customDef.HitEffectPrefab, 1f);
+        ZombieClipEffect.SpawnHit(theZombie, customDef.HitEffectPrefab, 1f, scale: 2f);
     }
 
     #endregion

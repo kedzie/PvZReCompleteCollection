@@ -37,6 +37,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // Food / tube clips are not imported. The darts' hit sound is code-driven (Play_Plant_Thistle_Impact, first variant: the same event the
 // data gives both leaves); the dart's spawn point (35 px in front, ~55 px below the top of the tile) is a GUESS from the art and the data's
 // SpawnOffset (35, -32).
+//
+// Plant Food (planting it on itself): wiki: 6 darts of critical damage at random zombies. Built as said, 225 each (its
+// own crit); the spiral with an empty lawn is not ported.
 [RegisterTypeInIl2Cpp]
 public class DartichokeDefinition : CustomPlantDefinition
 {
@@ -283,6 +286,7 @@ public class DartichokeLeafProjectileDefinition : CustomProjectileDefinition
         LeafProjectileType = m_projectileType;
 
         m_damage = 75;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
 
@@ -321,6 +325,7 @@ public class DartichokeCritProjectileDefinition : CustomProjectileDefinition
         CritProjectileType = m_projectileType;
 
         m_damage = 225;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
 

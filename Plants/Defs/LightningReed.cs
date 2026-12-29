@@ -29,6 +29,10 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (a storm cloud that hunts random targets for 160 damage a second), the Fila-mint boost (+60 damage and ten more bounces),
 // level-ups, Mastery.
+//
+// Plant Food (planting it on itself): wiki: a small storm cloud tracks a random zombie, 160 damage a second, moves on
+// when it dies, lasts 15 s. Built as said (40 every quarter second), with PvZ2's cloud drifting over the one it strikes.
+// The plant goes back to work while it lasts.
 [RegisterTypeInIl2Cpp]
 public class LightningReedDefinition : CustomPlantDefinition
 {

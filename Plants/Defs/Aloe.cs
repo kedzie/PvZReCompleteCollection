@@ -12,6 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: overheals every plant in the 3x3, base health plus a small percentage.
+// Built: 110 % (the percentage is a guess).
 [RegisterTypeInIl2Cpp]
 public class AloeDefinition : CustomPlantDefinition
 {

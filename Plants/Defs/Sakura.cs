@@ -27,6 +27,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: the wind attack, Plant Food (razor petals fall on the whole lawn, 250 damage), the Spear-mint boost (+10 damage), level-ups,
 // Mastery.
+//
+// Plant Food (planting it on itself): wiki: petals into the sky that fall on several zombies (no number given). Built:
+// up to 5 random zombies, 600 each (both guessed), with its leaf and slash art.
 [RegisterTypeInIl2Cpp]
 public class SakuraDefinition : CustomPlantDefinition
 {

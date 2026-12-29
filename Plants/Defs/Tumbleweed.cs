@@ -229,6 +229,7 @@ public class TumbleweedProjectileDefinition : CustomProjectileDefinition
         TumbleweedProjectileType = m_projectileType;
 
         m_damage = 15;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         SetHitSfx(CompleteCollectionMod.TumbleweedBundleId, "assets/plantrip/tumbleweed/sounds/168329485.ogg");
@@ -562,7 +563,7 @@ public class TumbleweedProjectileBehaviorController : CustomProjectileBehaviorCo
     // Torchwood ignition. The native Torchwood only converts pea projectile types (Plant.UpdateTorchwood: same row, the
     // projectile's rect overlapping the Torchwood's attack rect, type pea / snow pea), so for the Tumbleweed the same test is
     // made here: a live Torchwood in the ball's row whose rect the ball's centre is inside. A tick or two of check interval is
-    // far finer than the ball's pace (about 1.5 px a tick) against an 80 px plant.
+    // far finer than the ball's pace (about 1.5 px a tick) against an 80 px plant. Scorchoak lights him the same way.
     private const int IgnitionCheckInterval = 2;
 
     private void TryIgnite()
@@ -581,7 +582,7 @@ public class TumbleweedProjectileBehaviorController : CustomProjectileBehaviorCo
             var plant = item.mItem;
             if (plant == null
                 || plant.mDead
-                || plant.mSeedType != SeedType.Torchwood
+                || (plant.mSeedType != SeedType.Torchwood && plant.mSeedType != ScorchoakDefinition.PlantSeedType)
                 || plant.mRow != Projectile.mRow)
             {
                 continue;

@@ -10,6 +10,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: slams the spear to knock zombies back a tile several times (no numbers).
+// Built: three slams, 100 damage each (guess), 3 tiles of reach.
 [RegisterTypeInIl2Cpp]
 public class BambooSpartanDefinition : CustomPlantDefinition
 {

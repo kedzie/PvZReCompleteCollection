@@ -13,6 +13,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: four large buds on random tiles with zombies, 10 direct + 300 over 3x3.
+// Built as said, with the normal bud drawn larger.
 [RegisterTypeInIl2Cpp]
 public class DuskLobberDefinition : CustomPlantDefinition
 {
@@ -120,7 +122,13 @@ public class DuskLobberBehaviorController : CustomPlantBehaviorController
         projectile.mVelY = 0f;
         projectile.mVelZ = (target.GetZombieRect().y - projectile.mPosY) / FlightTicks - 7f;
         projectile.mAccZ = 0.115f;
+
+        // The art hangs above its pivot: shift the whole arc down after the throw is worked out (as Pepper-pult does).
+        projectile.mPosY += ArtAnchorDrop;
     }
+
+    // Measured 2026-12-23.
+    private const float ArtAnchorDrop = 60f;
 
     // Nearest living zombie ahead of the plant in its lane.
     private Zombie FindTarget()
@@ -161,6 +169,7 @@ public class DuskLobberProjectileDefinition : CustomProjectileDefinition
         DuskLobberProjectileType = m_projectileType;
 
         m_damage = 30;
+        m_crashesIntoRoofSlope = false;
         m_motionType = ProjectileMotion.Lobbed;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Plant_DuskLobber_Impact, first variant.

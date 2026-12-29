@@ -15,6 +15,9 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: large electric peas at the closest zombies, each bursting into six small
+// ones in a hexagon; counts depend on level. Built: 3 big peas, 300 on the target and 60 on zombies within 1.5 tiles
+// (all three numbers guessed); the six small peas fly out to be seen only.
 [RegisterTypeInIl2Cpp]
 public class ElectricPeashooterDefinition : CustomPlantDefinition
 {
@@ -175,6 +178,7 @@ public class ElectricPeaProjectileDefinition : CustomProjectileDefinition
 
         // PvZ2: the ball itself only does 5; the bolts (20 each) are where its damage is.
         m_damage = 5;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
 

@@ -15,6 +15,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: burrows, takes up to five random zombies (eats what it can, six peas into
+// the rest), then spits a head for each eaten. Built: the peas count as 360 damage; heads hit for 400 (both guessed).
 [RegisterTypeInIl2Cpp]
 public class SnapPeaDefinition : CustomPlantDefinition
 {
@@ -509,6 +511,7 @@ public class SnapPeaHeadProjectileDefinition : CustomProjectileDefinition
         SnapPeaHeadProjectileType = m_projectileType;
 
         m_damage = 400;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Splat, first variant.
@@ -601,6 +604,7 @@ public class SnapPeaPeaProjectileDefinition : CustomProjectileDefinition
         SnapPeaPeaProjectileType = m_projectileType;
 
         m_damage = 30;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         SetHitSfx(CompleteCollectionMod.SnapPeaBundleId, "assets/plantrip/snappea/sounds/475957.ogg");

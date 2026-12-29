@@ -42,6 +42,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // that are hit get the PAM's KIWIBEAST_TILE_HIT clip at their feet. All sounds (the bounce, the impact, the growth cries) are PlaySound events
 // baked from the PAM; the data's "PulsePropagationTime 0.5 s" (the damage reaches the far zombies later) is NOT ported: every zombie in the
 // area is hit at once on the impact marker.
+//
+// Plant Food (planting it on itself): wiki: grows to the last stage, then three shockwaves of 350 over 3x3. Built as
+// said.
 [RegisterTypeInIl2Cpp]
 public class KiwiBeastDefinition : CustomPlantDefinition
 {
@@ -237,6 +240,15 @@ public class KiwiBeastBehaviorController : CustomPlantBehaviorController
     }
 
     // Grows to 'newStage' with the PAM's growth clip for the jump, and knocks the zombies that are eating her one tile back.
+    // Straight to the last stage (Plant Food).
+    internal void GrowFully()
+    {
+        if (stage < 3)
+        {
+            Grow(3);
+        }
+    }
+
     private void Grow(int newStage)
     {
         string clip;
@@ -332,7 +344,7 @@ public class KiwiBeastBehaviorController : CustomPlantBehaviorController
 
     // The ring, centred on her tile, scaled by stage; the prefab's origin is the bottom of its largest frame, so it is lifted by the
     // ring's radius (scaled the same way) to put the ring's middle on the tile's middle.
-    private void SpawnPulse(int s)
+    internal void SpawnPulse(int s)
     {
         var prefab = KiwiBeastDefinition.PulsePrefab;
         var plantObject = Plant.mController?.gameObject;

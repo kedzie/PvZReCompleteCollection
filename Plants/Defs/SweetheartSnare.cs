@@ -31,6 +31,10 @@ namespace PvZCompleteCollection.Plants.Defs;
 //    flattens her (CanBeSquished false). The Zombot-type exceptions (ice blocks, speakers) have no counterpart in Replanted.
 //
 // Not ported: Plant Food (thorns forwards and backwards, which also set off the other Snares), the Spear-mint boost, level-ups, Mastery.
+//
+// Plant Food (planting it on itself): wiki: every Sweetheart Snare throws thorns forwards and backwards. Built: each
+// snare's lane takes 3 x 100 (guess); only the fed one plays the clip. A thorn flies each way from every snare with
+// each volley (to be seen only; the damage lands with the volley).
 [RegisterTypeInIl2Cpp]
 public class SweetheartSnareDefinition : CustomPlantDefinition
 {

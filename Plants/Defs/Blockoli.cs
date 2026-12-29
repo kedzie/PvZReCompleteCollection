@@ -31,6 +31,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // his "shield" look (idle_with_shield / attack_shield_*: a Reinforce-mint / Plant Food state), First Aid (heals plants by the wall-nut rule is
 // not wired), level-ups, Mastery. The idle2 fidget and the Plant Food / tube clips are not imported. Blockoli is "currently unavailable"
 // in PvZ2 itself (event-only), which does not matter here.
+//
+// Plant Food (planting it on itself): wiki: swings for 285 and a stun over 3x3, then two shields of 8000 that change
+// looks at 4000. Built as said (3 s stun guessed); the half-worn shield look is not ported.
 [RegisterTypeInIl2Cpp]
 public class BlockoliDefinition : CustomPlantDefinition
 {

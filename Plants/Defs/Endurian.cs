@@ -11,6 +11,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: stronger armour with sharper spikes, 6000, and it cannot be crushed while
+// it lasts. Built as said (PlantFoods/EndurianPlantFood.cs).
 [RegisterTypeInIl2Cpp]
 public class EndurianDefinition : CustomPlantDefinition
 {
@@ -131,6 +133,20 @@ public class EndurianBehaviorController : CustomPlantBehaviorController
     private bool isAttacking = false;
     private int idleTierShown = -1;
 
+    // Plant Food armour (PlantFoods/EndurianPlantFood.cs): health above the maximum is the armour, so it is saved with the
+    // board. Wiki: absorbs up to 6000 damage or one Gargantuar smash. PvZ2 data: armoured spikes 30.
+    private const int ArmorHealth = 6000;
+    private const int ArmorDamage = 30;
+
+    // After the armour has taken a smash, further squishes are ignored for this long, so that the same smash or the same
+    // Zomboni passing over does not flatten him a moment later.
+    private const int SmashGraceTicks = 400;
+
+    private PlantSkinOverlay armorLook;
+    private int smashGrace;
+
+    private bool Armored => Plant.mPlantHealth > Plant.mPlantMaxHealth;
+
     #endregion
 
     #region Constructors
@@ -163,6 +179,76 @@ public class EndurianBehaviorController : CustomPlantBehaviorController
             .FirstOrDefault();
     }
 
+    internal void PutOnArmor()
+    {
+        Plant.mPlantHealth = Plant.mPlantMaxHealth + ArmorHealth;
+        isAttacking = false;
+
+        // "on" is the plantfood_on clip with its sound; it leads into the armoured idle.
+        armorLook?.Dispose();
+        armorLook = PlantSkinOverlay.Create(this, PlantFoods.PlantFoodSet.Prefab("endurian"));
+    }
+
+    private void TakeArmorOff()
+    {
+        armorLook?.Dispose();
+        armorLook = null;
+        isAttacking = false;
+        // The plain skin restarts in its default idle (tier 0); a lower tier is re-asserted on the next beat.
+        idleTierShown = 0;
+    }
+
+    public override void PostPlantUpdate()
+    {
+        base.PostPlantUpdate();
+
+        if (smashGrace > 0)
+        {
+            smashGrace--;
+        }
+
+        if (!Armored)
+        {
+            if (armorLook != null)
+            {
+                TakeArmorOff();
+            }
+
+            return;
+        }
+
+        if (armorLook is not { IsAlive: true })
+        {
+            if (!IsSkinApplied)
+            {
+                return;
+            }
+
+            // Restored from a save: straight into the armoured idle, without the activation clip and its sound.
+            isAttacking = false;
+            armorLook = PlantSkinOverlay.Create(this, PlantFoods.PlantFoodSet.Prefab("endurian"), "loop");
+        }
+
+        armorLook?.Sync();
+    }
+
+    public override bool CanBeSquished()
+    {
+        return !Armored && smashGrace <= 0;
+    }
+
+    public override void OnSquishPrevented()
+    {
+        if (!Armored)
+        {
+            return;
+        }
+
+        // The armour takes the whole smash and is gone; what is under it stays.
+        Plant.mPlantHealth = Plant.mPlantMaxHealth;
+        smashGrace = SmashGraceTicks;
+    }
+
     public override void OnLaunchCounterTriggered()
     {
         base.OnLaunchCounterTriggered();
@@ -174,6 +260,27 @@ public class EndurianBehaviorController : CustomPlantBehaviorController
         // just wasted work.
         int tier = CurrentTier;
         var target = FindTouchingZombie();
+
+        if (Armored)
+        {
+            if (target != null)
+            {
+                if (!isAttacking)
+                {
+                    isAttacking = true;
+                    armorLook?.Play("attack_start");
+                }
+
+                DamageZombie(target, ArmorDamage, 0);
+            }
+            else if (isAttacking)
+            {
+                isAttacking = false;
+                armorLook?.Play("attack_end");
+            }
+
+            return;
+        }
 
         if (target != null)
         {
@@ -212,6 +319,9 @@ public class EndurianBehaviorController : CustomPlantBehaviorController
     {
         base.Reset();
 
+        armorLook?.Dispose();
+        armorLook = null;
+        smashGrace = 0;
         isAttacking = false;
         idleTierShown = -1;
     }

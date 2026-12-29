@@ -29,6 +29,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (150 damage, 12 s butter and puddles in front of her), the Contain-mint boost, level-ups, Mastery; the Chinese
 // version's 2-tile reach.
+//
+// Plant Food (planting it on itself): wiki: butter right in front, 150 damage, 12 s stuck, a puddle. Built as said with
+// the usual puddle.
 [RegisterTypeInIl2Cpp]
 public class ButtercupDefinition : CustomPlantDefinition
 {
@@ -276,7 +279,7 @@ public class ButtercupBehaviorController : CustomPlantBehaviorController
     }
 
     // The puddle on the tile that holds x (board pixels) in her lane.
-    private void PlacePuddle(float x)
+    internal void PlacePuddle(float x)
     {
         int row = Plant.mRow;
         int column = 0;
@@ -345,6 +348,13 @@ public class ButtercupBehaviorController : CustomPlantBehaviorController
         {
             RemovePuddle();
         }
+    }
+
+    // The puddle does not last into the next round.
+    public override void OnLeftPlay()
+    {
+        base.OnLeftPlay();
+        RemovePuddle();
     }
 
     private void RemovePuddle()

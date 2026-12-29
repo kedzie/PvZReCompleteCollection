@@ -12,6 +12,7 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: ice over 3x3 ahead, 1200 damage, survivors frozen 10 s. Built as said.
 [RegisterTypeInIl2Cpp]
 public class ColdSnapdragonDefinition : CustomPlantDefinition
 {
@@ -255,7 +256,7 @@ public class ColdSnapdragonBehaviorController : CustomPlantBehaviorController
     // lane above and below when the board has them, the tile 'tilesAhead' columns in front of the plant. Each copy is
     // moved by that tile's distance from the plant's tile (the board's own row positions, so a 6-lane pool level and the
     // sloping roof are right) and sorts with its own lane (like Snapdragon's flames).
-    private void SpawnIceArt(int tilesAhead)
+    internal void SpawnIceArt(int tilesAhead)
     {
         var prefab = ColdSnapdragonDefinition.IcePrefab;
         if (prefab == null || !PlantEffectSpawner.TryGetAnchor(Plant, out var anchor, out float unit))

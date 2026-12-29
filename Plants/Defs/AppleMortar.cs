@@ -35,6 +35,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // "homing" archetype's re-aiming of a core already in the air at a different zombie (a core follows its own zombie, or lands where it died),
 // the three apple-core art variants (only the first, the plain core, is used), the data's launch height (500) is a GUESS in board pixels
 // (280 above the straight line).
+//
+// Plant Food (planting it on itself): wiki: big apples at every zombie, 50 damage to the tile and 0.5 s stun. Built as
+// said (at most 20 apples).
 [RegisterTypeInIl2Cpp]
 public class AppleMortarDefinition : CustomPlantDefinition
 {
@@ -282,6 +285,7 @@ public class AppleMortarProjectileDefinition : CustomProjectileDefinition
 
         m_damage = 30;
         m_motionType = ProjectileMotion.Straight;
+        m_crashesIntoRoofSlope = false;   // flies over: the rising roof must not stop it
 
         // Impact sound (not in the PAM): Play_Plant_AppleMortar_Impact, first variant.
         SetHitSfx(CompleteCollectionMod.AppleMortarBundleId, "assets/plantrip/applemortar/sounds/802875132.ogg");

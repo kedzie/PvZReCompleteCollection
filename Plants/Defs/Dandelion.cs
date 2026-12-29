@@ -32,6 +32,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: the wind (Blover / Hurrikale / Draftodil blow seeds away and he recharges 12 s), Plant Food (ten large seeds on random zombies,
 // 350 damage), the Appease-mint boost (+200 damage), level-ups (update 4.6: 1.5x attack speed, faster regrow), Mastery.
+//
+// Plant Food (planting it on itself): wiki: ten large seeds float down on random zombies, 350 to all in the tile. Built
+// as said; regrowing lost seeds instantly is not ported.
 [RegisterTypeInIl2Cpp]
 public class DandelionDefinition : CustomPlantDefinition
 {
@@ -97,7 +100,7 @@ public class DandelionBehaviorController : CustomPlantBehaviorController
 
     // Where the seed leaves, relative to the plant's rect (data SpawnOffset {15, -40}: in front of and above the middle).
     private const float MuzzleX = 0.75f;
-    private const float MuzzleY = 0.25f;
+    private const float MuzzleY = 1.27f;   // measured 2026-12-23: the seed art hangs 80 board px above its pivot, so the spawn point is this low
 
     private const int LastColumnIndex = 8;
     private const float RightEdgeSlack = 40f;
@@ -285,6 +288,7 @@ public class DandelionProjectileDefinition : CustomProjectileDefinition
 
         m_damage = 50;
         m_motionType = ProjectileMotion.Straight;
+        m_crashesIntoRoofSlope = false;   // flies over: the rising roof must not stop it
 
         // The burst's sound (not in the PAM): Play_Plant_Dandelion_Impact.
         SetHitSfx(CompleteCollectionMod.DandelionBundleId, DandelionHitSound);

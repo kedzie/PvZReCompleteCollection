@@ -10,6 +10,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: perfume over the whole screen slows everyone for 18 s. Built as said, with PvZ2's puff and the vapour that clings to the slowed (no purple tint on the
+// zombies themselves).
 [RegisterTypeInIl2Cpp]
 public class StalliaDefinition : CustomPlantDefinition
 {

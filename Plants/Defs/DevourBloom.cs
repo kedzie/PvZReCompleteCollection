@@ -28,6 +28,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 //
 // Not ported: Plant Food (a swarm of clones that digs towards the first zombie and devours a large area for 400), the Enforce-mint boost,
 // level-ups, Mastery. If no zombie comes within a second of her opening she closes again and waits (the PAM's attack_close); the data does not say.
+//
+// Plant Food (planting it on itself): wiki: clones lunge at the first zombie of the lane and devour a large area, 400.
+// Built as said over 3x3.
 [RegisterTypeInIl2Cpp]
 public class DevourBloomDefinition : CustomPlantDefinition
 {

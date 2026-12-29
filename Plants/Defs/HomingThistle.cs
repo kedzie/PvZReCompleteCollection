@@ -37,6 +37,9 @@ namespace PvZCompleteCollection.Plants.Defs;
 // Not ported: Plant Food (the 240-damage needle barrage), the Spear-mint boost, level-ups (the wiki's damage / recharge tiers),
 // Mastery, costumes. The spike's two other art variants (animation2 / animation3 = the upgraded flame spikes) are in the bundle but
 // unused. The projectile art is drawn centred on the shot and rotated towards its flight direction by code (mRotation).
+//
+// Plant Food (planting it on itself): wiki: needles of 240 at zombies anywhere; the Chinese version at least 10. Built:
+// 10 needles over 2 s (PvZ2 data) at random zombies; obstacles and the spiral with an empty lawn are not ported.
 [RegisterTypeInIl2Cpp]
 public class HomingThistleDefinition : CustomPlantDefinition
 {
@@ -218,6 +221,7 @@ public class HomingThistleProjectileDefinition : CustomProjectileDefinition
         // PvZ2 HomingThistleDefault: BaseDamage 40.
         m_damage = 40;
         m_motionType = ProjectileMotion.Straight;
+        m_crashesIntoRoofSlope = false;   // flies over: the rising roof must not stop it
 
         // Impact sound (not in the PAM): Play_Plant_Thistle_Impact, first of its two variants.
         SetHitSfx(CompleteCollectionMod.HomingThistleBundleId, "assets/plantrip/homingthistle/sounds/376237273.ogg");

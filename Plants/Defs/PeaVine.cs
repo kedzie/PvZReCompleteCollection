@@ -28,8 +28,8 @@ public class PVineDefinition : CustomPlantDefinition
         m_notOnRoof = true;
 
         // PvZ2 MultiPlantLayer "armor": Pea Vine goes on top of another plant (any plant, one Pea Vine per tile) and
-        // stays a plant of its own there (see CustomPlantDefinition.m_plantsOnTopOfPlant).
-        m_plantsOnTopOfPlant = true;
+        // stays a plant of its own there (TileLayer.Over).
+        m_layer = TileLayer.Over;
 
         m_entryStatus = ReloadedEntryStatus.Ready;
 
@@ -88,7 +88,7 @@ public class PVineBehaviorController : CustomPlantBehaviorController
 
     // The vine's heads sit lower than a Peashooter's mouth (23 put the peas too high). 35 is where Peanut's lower
     // pea leaves (its 19 + SecondPeaDrop 16), which is the height the user asked for. Tune by eye in game.
-    private const float MouthHeightOffset = 35f;
+    private const float MouthHeightOffset = 50f;   // measured 2026-12-23: the vine lies low, its mouth is near the ground
 
     // The pea art is anchored at its fixed lowest point, 39 art pixels below the pea's centre (from the exported
     // manifest: centre 1028, anchor 1067), and one board pixel is 2.82 world units, so the anchor goes
@@ -182,6 +182,7 @@ public class PVineProjectileDefinition : CustomProjectileDefinition
 
         // PvZ2: pea 20, Pea Vine's pea 20 (the vine's value is in having two).
         m_damage = 20;
+        m_crashesIntoRoofSlope = true;
         m_motionType = ProjectileMotion.Straight;
         SetDamageRangeFlags(DamageRangeFlags.Ground);
         // Impact sounds are code-driven (not in the PAM): Play_Splat, first variant.

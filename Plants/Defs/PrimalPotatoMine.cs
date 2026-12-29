@@ -12,6 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
+// Plant Food (planting it on itself): wiki: arms at once and two armed Primal Potato Mines appear on random tiles.
+// Built as said.
 [RegisterTypeInIl2Cpp]
 public class PrimalPotatoMineDefinition : CustomPlantDefinition
 {
@@ -230,6 +232,15 @@ public class PrimalPotatoMineBehaviorController : CustomPlantBehaviorController
 
         blasted = true;
         Explode();
+    }
+
+    // Armed from the next tick (Plant Food).
+    internal void ArmNow()
+    {
+        if (!armed)
+        {
+            ticks = Math.Max(ticks, ArmTicks - 1);
+        }
     }
 
     private void Explode()
