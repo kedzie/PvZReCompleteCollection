@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Coconut Cannon - PvZ2 plant (Pirate Seas), checked against https://plantsvszombies.wiki.gg/wiki/Coconut_Cannon and PLANTPROPERTIES.json
 // (CoconutCannonDefault) + PROJECTILETYPES.json (CannonballDefault) + the ripped PAM (COCONUTCANNON, T_COCONUT_PROJECTILE_EXPLOSION).

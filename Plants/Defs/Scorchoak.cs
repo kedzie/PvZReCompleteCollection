@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Scorchoak - PvZ2 (code name "pyroak", which the assets still use), checked against https://plantsvszombies.wiki.gg/wiki/Scorchoak and
 // PLANTPROPERTIES.json (PyroakDefault, an older set of numbers) + the ripped PAM (PYROAK, PYROAK_FX).

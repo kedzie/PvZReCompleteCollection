@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using PvZReCoreLib.Content.Plants.Mint;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: full health and a force field in front of him that blocks all lanes; it
 // absorbs 10000 damage in total or seven Gargantuar smashes, stops flying zombies like a Tall-nut, only one can stand on

@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using PvZReCoreLib.Content.Plants.Mint;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: regrows leaves and hurls three large ones of 600; afterwards its own hits
 // grow stronger. Built: full health, and a leaf flies to each of the three zombies closest to the house for 600;

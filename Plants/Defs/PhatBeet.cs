@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Phat Beet - PvZ2 plant (Neon Mixtape Tour), checked against https://plantsvszombies.wiki.gg/wiki/Phat_Beet and PLANTPROPERTIES.json
 // (PhatBeetDefault) + the ripped PAM (PHATBEETS, PHATBEETS_ATTACK_PULSE, _TILE_HIT).

@@ -11,7 +11,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using PvZReCoreLib.Content.Plants.Mint;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: armour of 3000 or one Gargantuar smash, plus an extra explosion when it is
 // eaten off. Built as said.

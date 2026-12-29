@@ -13,7 +13,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: large electric peas at the closest zombies, each bursting into six small
 // ones in a hexagon; counts depend on level. Built: 3 big peas, 300 on the target and 60 on zombies within 1.5 tiles

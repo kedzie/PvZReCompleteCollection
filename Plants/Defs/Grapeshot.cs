@@ -14,7 +14,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Grapeshot - PvZ2, checked against https://plantsvszombies.wiki.gg/wiki/Grapeshot and PLANTPROPERTIES.json (GrapeshotDefault) /
 // PROJECTILETYPES.json + the ripped PAM (GRAPESHOT, the grape and its splat).

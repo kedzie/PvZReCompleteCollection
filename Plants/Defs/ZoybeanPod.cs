@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Zoybean Pod - PvZ2 plant (Enchant-mint), checked against https://plantsvszombies.wiki.gg/wiki/Zoybean_Pod and PLANTPROPERTIES.json
 // (ZoybeanPodDefault) + the ripped PAM (ZOYBEANPOD, ZOYBEANPOD_SMOKE).

@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: three giant flaming peppers at random zombies, 10 direct + 300 + 50 splash
 // over 3x3. Built as said, with the normal pepper drawn larger.

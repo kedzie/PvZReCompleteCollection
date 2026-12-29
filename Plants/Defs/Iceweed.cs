@@ -9,7 +9,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: a saw of ice down the lane that freezes and sends zombies to the back of
 // it; Iceweed also stays empowered. Built: PvZ2's saw rolls down the lane, and each zombie it reaches is chilled and

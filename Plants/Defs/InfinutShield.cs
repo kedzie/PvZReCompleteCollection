@@ -9,7 +9,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Infi-nut's Plant Food force field: one of these plants in every lane of the Infi-nut's column. Never chosen or planted by
 // the player. It is a CoreLib Shield plant (TileLayer.Shield): the tile it stands on is planted, repaired and dug as if it

@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Jack O' Lantern - PvZ2, checked against https://plantsvszombies.wiki.gg/wiki/Jack_O%27_Lantern and PLANTPROPERTIES.json + the
 // ripped PAM (JACKOLANTERN, fire and burning tiles).
