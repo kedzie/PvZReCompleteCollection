@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // A.K.E.E. - PvZ2, checked against https://plantsvszombies.wiki.gg/wiki/A.K.E.E. and PLANTPROPERTIES.json (AkeeDefault) /
 // PROJECTILETYPES.json (AkeeDefault) + the ripped PAM (AKEE, seed and hit effects).

@@ -1,12 +1,12 @@
 using Il2CppReloaded.Gameplay;
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Common.Behavior;
 using PvZReCoreLib.Content.Plants;
 using UnityEngine;
-using static PvZCompleteCollection.Plants.PlantFoods.BurstPlantFood;
-using Shot = PvZCompleteCollection.Plants.PlantFoods.PlantFoodShot;
+using static PvZCompleteCollection2.Plants.PlantFoods.BurstPlantFood;
+using Shot = PvZCompleteCollection2.Plants.PlantFoods.PlantFoodShot;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Plant Food of the plants that hit an area. What the wiki says and what was built is recorded in each plant's own file header.
 public static class AreaPlantFoods

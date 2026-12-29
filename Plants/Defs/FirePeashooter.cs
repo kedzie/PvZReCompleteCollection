@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: about 3 s of fire that hits zombies in front eight times, 225 each. Built
 // as said, down the whole lane ahead; melts ice and lights Scorchoak / Tumbleweed. The flames are Snapdragon's art.

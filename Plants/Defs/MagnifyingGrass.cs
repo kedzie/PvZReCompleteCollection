@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Magnifying Grass - PvZ2 plant, checked against https://plantsvszombies.wiki.gg/wiki/Magnifying_Grass_(PvZ2) and PLANTPROPERTIES.json
 // (MagnifyingGrassDefault) + PROJECTILETYPES.json (MagnifyingGrassPoweredShot) + the ripped PAM (MAGNIFYING_GRASS, _BLAST, _HIT).

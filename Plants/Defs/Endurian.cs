@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Mint;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: stronger armour with sharper spikes, 6000, and it cannot be crushed while
 // it lasts. Built as said (PlantFoods/EndurianPlantFood.cs).

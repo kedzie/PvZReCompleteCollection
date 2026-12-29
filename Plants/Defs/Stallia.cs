@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: perfume over the whole screen slows everyone for 18 s. Built as said, with PvZ2's puff and the vapour that clings to the slowed (no purple tint on the
 // zombies themselves).

@@ -1,7 +1,7 @@
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Plants;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Snapdragon's Plant Food.
 // Wiki (plantsvszombies.wiki.gg/wiki/Snapdragon): grows wings, flies up a little and releases a burst of fire in a 3x3 square

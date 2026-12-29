@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Volt Snapdragon - PvZ2 plant (Fila-mint), checked against https://plantsvszombies.wiki.gg/wiki/Volt_Snapdragon and PLANTPROPERTIES.json
 // (VoltSnapdragonDefault) + PROJECTILETYPES.json (VoltSnapdragonNormal) + the ripped PAM (VOLTSNAPDRAGON, _PROJECTILE, _EFFECTS).

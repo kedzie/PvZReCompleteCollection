@@ -1,7 +1,7 @@
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Plants;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Endurian's Plant Food.
 // Wiki (plantsvszombies.wiki.gg/wiki/Endurian): metallic armour with bigger spikes that absorbs up to 6000 damage or one

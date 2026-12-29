@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // EMPeach - PvZ2 plant (Future), checked against https://plantsvszombies.wiki.gg/wiki/E.M.Peach_(PvZ2) and PLANTPROPERTIES.json (EMPeaDefault)
 // + the ripped PAM (EMPEACH, EMPEACH_BLAST, EMPEACH_DAMAGE).

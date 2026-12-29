@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Lightning Reed - PvZ2 plant (Wild West), checked against https://plantsvszombies.wiki.gg/wiki/Lightning_Reed and PLANTPROPERTIES.json
 // (LightningReedDefault) + the ripped PAM (LIGHTNINGREED, LIGHTNINGREED_BOLT, LIGHTNINGREED_BOLT_DEFAULT, LIGHTNINGREED_HIT).

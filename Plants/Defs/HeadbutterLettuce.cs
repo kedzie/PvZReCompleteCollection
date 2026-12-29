@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Headbutter Lettuce - PvZ2 plant (8.5.1), checked against https://plantsvszombies.wiki.gg/wiki/Headbutter_Lettuce and PLANTPROPERTIES.json
 // (HeadbutterDefault) + the ripped PAM (HEADBUTTER_LETTUCE, HEADBUTTERLETTUCE_HITFX).

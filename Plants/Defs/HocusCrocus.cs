@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Hocus Crocus - PvZ2 plant (8.6.1), checked against https://plantsvszombies.wiki.gg/wiki/Hocus_Crocus and PLANTPROPERTIES.json
 // (HocusCrocusDefault) + the ripped PAM (HOCUS_CROCUS, HOCUS_CROCUS_ATTACK, HOCUS_CROCUS_BOLT).

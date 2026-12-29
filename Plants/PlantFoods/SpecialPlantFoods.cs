@@ -1,13 +1,13 @@
 using Il2CppReloaded.Gameplay;
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Common.Behavior;
 using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Plants.Behavior;
 using UnityEngine;
-using static PvZCompleteCollection.Plants.PlantFoods.BurstPlantFood;
-using Shot = PvZCompleteCollection.Plants.PlantFoods.PlantFoodShot;
+using static PvZCompleteCollection2.Plants.PlantFoods.BurstPlantFood;
+using Shot = PvZCompleteCollection2.Plants.PlantFoods.PlantFoodShot;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Plant Food that does something of its own: more plants, sun, healing, hypnosis, a lasting change.
 public static class SpecialPlantFoods

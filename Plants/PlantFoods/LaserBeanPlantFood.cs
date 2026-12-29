@@ -1,8 +1,8 @@
 using Il2CppReloaded.Gameplay;
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Plants;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Laser Bean's Plant Food.
 // Wiki (plantsvszombies.wiki.gg/wiki/Laser_Bean): a powerful laser blast from its mouth, 1800 damage to every zombie caught

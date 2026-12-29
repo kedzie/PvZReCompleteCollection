@@ -4,7 +4,7 @@ using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Util;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // The loose pieces of a Plant Food that are only there to be seen: thorns, leaves, butters and the saw in flight, the storm
 // cloud, vapour clinging to a zombie. Each is an "fx_..." prefab of the Plant Food bundle (plantfood_art.py EFFECTS), drawn

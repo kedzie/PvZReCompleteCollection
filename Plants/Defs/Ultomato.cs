@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food: not ported - planting it on itself already stacks it (PvZ2's Plant Food would grow it to full size and burst it).
 [RegisterTypeInIl2Cpp]

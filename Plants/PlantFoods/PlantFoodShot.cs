@@ -3,7 +3,7 @@ using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Projectiles;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Plant Food shots and target picking. A shot is the plant's own projectile art flown by code
 // (CustomProjectileBehaviorController.MotionOverride): it has no native collision, what it does on arrival is the caller's.

@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Chili Bean - PvZ2 plant, checked against https://plantsvszombies.wiki.gg/wiki/Chili_Bean_(PvZ2) and PLANTPROPERTIES.json
 // (ChilibeanDefault) + the ripped PAM (CHILIBEAN, CHILIBEAN_GAS_ATTACK, CHILIBEAN_STUN_CLOUD).

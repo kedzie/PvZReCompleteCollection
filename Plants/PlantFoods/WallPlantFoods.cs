@@ -1,11 +1,11 @@
 using Il2CppReloaded.Gameplay;
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Plants.Behavior;
-using static PvZCompleteCollection.Plants.PlantFoods.BurstPlantFood;
-using Shot = PvZCompleteCollection.Plants.PlantFoods.PlantFoodShot;
+using static PvZCompleteCollection2.Plants.PlantFoods.BurstPlantFood;
+using Shot = PvZCompleteCollection2.Plants.PlantFoods.PlantFoodShot;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Plant Food of the walls (CoreLib only feeds a nut that is healthy; a damaged one is healed instead) and the lures. Armour is
 // health above the maximum, which the game saves.

@@ -9,7 +9,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using PvZReCoreLib.Content.Plants.Mint;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: regains all leaves and hurls back every zombie in the 2x3 ahead, 60 damage.
 // Built as said, hurled 2 tiles.

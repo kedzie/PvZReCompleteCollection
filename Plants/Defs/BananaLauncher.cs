@@ -14,7 +14,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Banana Launcher - PvZ2, checked against https://plantsvszombies.wiki.gg/wiki/Banana_Launcher and PLANTPROPERTIES.json (BananaDefault) /
 // PROJECTILETYPES.json (BananaDefault) + the ripped PAM (BANANA, falling banana and explosion).

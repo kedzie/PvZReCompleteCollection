@@ -1,7 +1,7 @@
 using Il2CppReloaded.Gameplay;
 using PvZReCoreLib.Content.Plants;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // A Plant Food burst described by data: one overlay, strikes at fixed ticks (frame * 100 / 30 of the baked clips, so they line
 // up with the art and still happen when the art is missing), then done. Sounds are baked into the clips.

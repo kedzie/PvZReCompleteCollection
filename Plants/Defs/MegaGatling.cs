@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: a barrage of peas, then the gatling is upgraded to five peas a volley with
 // extra helmet stars. Built as said (PlantFoods/MegaGatlingPlantFood.cs).
