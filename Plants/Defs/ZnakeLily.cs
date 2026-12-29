@@ -11,7 +11,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Znake Lily - PvZ2 plant (Enchant-mint), checked against https://plantsvszombies.wiki.gg/wiki/Znake_Lily and PLANTPROPERTIES.json (ZnakeLilyDefault)
 // + PROJECTILETYPES.json (ZnakeLilyProjectileDefault) + the ripped PAM (ZNAKELILY, ZNAKELILY_PROJECTILE).

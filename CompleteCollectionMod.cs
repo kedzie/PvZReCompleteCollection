@@ -1,23 +1,23 @@
-﻿using MelonLoader;
-using PvZCompleteCollection;
-using PvZCompleteCollection.Plants.Defs;
+using MelonLoader;
+using PvZCompleteCollection2;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content;
 using PvZReCoreLib.Util;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(CompleteCollectionMod), "PvZ Complete Collection", "0.1", "Draco9990")]
+[assembly: MelonInfo(typeof(CompleteCollectionMod), "Pvz Complete Collection2", "1.35", "Kedzie")]
 [assembly: MelonGame("PopCap Games", "PvZ Replanted")]
 [assembly: MelonAdditionalDependencies(new [] { "PvZReCoreLib" })]
 
-namespace PvZCompleteCollection;
+namespace PvZCompleteCollection2;
 
 public class CompleteCollectionMod : MelonMod
 {
     #region Variables
 
-    public static string ModId = "PvZCompleteCollection";
+    public static string ModId = "PvZCompleteCollection2";
 
-    public static string EgyptianAssetBundleId = "PvZCC_EgyptianAssets";
+    public static string EgyptianAssetBundleId = "PvZCC2_Backgrounds";
     public static string MintAssetBundleId = "PvZCC_MintAssets";
     public static string FirepeashooterBundleId = "PvZCC_FirepeashooterAssets";
     public static string BambooSpartanBundleId = "PvZCC_BambooSpartanAssets";
@@ -118,11 +118,15 @@ public class CompleteCollectionMod : MelonMod
     public override void OnLateInitializeMelon()
     {
         base.OnLateInitializeMelon();
-        
+
         RegistryBridge.OnRegistryBridgeInit += () =>
         {
-            RegistryBridge.RegisterAssetBundle(EgyptianAssetBundleId, "Mods/CompleteCollection/pvzegyptianbundle");
-            RegistryBridge.RegisterAssetBundle(MintAssetBundleId, "Mods/CompleteCollection/pvzmintbundle");
+            // The almanac background the plants use, in a bundle and under a key of our own, so the
+            // original CompleteCollection mod does not have to be installed. When it is, the two do
+            // not collide: it keeps "PvZCC_EgyptianAssets" (RegisterAssetBundle is a plain
+            // Dictionary.Add, and Unity refuses to load the same bundle file twice).
+            RegistryBridge.RegisterAssetBundle(EgyptianAssetBundleId, "Mods/CompleteCollection/pvzcc2backgroundbundle");
+            // The Mint bundle is not registered: only the original mod's EnlightenMint uses it.
 
             RegistryBridge.RegisterAssetBundle(FirepeashooterBundleId, "Mods/CompleteCollection/pvzfirepeashooterbundle");
             RegistryBridge.RegisterAssetBundle(BambooSpartanBundleId, "Mods/CompleteCollection/pvzbamboospartanbundle");
@@ -211,24 +215,24 @@ public class CompleteCollectionMod : MelonMod
             RegistryBridge.RegisterAssetBundle(JackOLanternBundleId, "Mods/CompleteCollection/pvzjackolanternbundle");
 
         };
-        
+
         CustomContentRegistry.PostInit += () =>
         {
-            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<BloomerangProjectileDefinition>());
-            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BloomerangDefinition>());
-            
-            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BonkchoyDefinition>());
-            
-            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<IcebergLettuceDefinition>());
-
-            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<EnlightenMintDefinition>());
+            // Standalone build: only our own FirePeashooter is registered here so this
+            // can run alongside the original CompleteCollection mod without duplicate
+            // seed packets. These 4 stay compiled into the DLL but inactive.
+            // CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<BloomerangProjectileDefinition>());
+            // CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BloomerangDefinition>());
+            //
+            // CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BonkchoyDefinition>());
+            //
+            // CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<IcebergLettuceDefinition>());
+            //
+            // CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<EnlightenMintDefinition>());
 
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<FirePeashooterDefinition>());
-
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<BambooSpartanDefinition>());
-
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<EndurianDefinition>());
-
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<CelerystalkerDefinition>());
 
             CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<TumbleweedProjectileDefinition>());
@@ -354,6 +358,6 @@ public class CompleteCollectionMod : MelonMod
             ZombieCards.RegisterZomboss();
         };
     }
-    
+
     #endregion
 }

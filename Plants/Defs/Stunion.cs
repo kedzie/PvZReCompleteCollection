@@ -7,7 +7,7 @@ using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Plants.Behavior;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: gas over 3x4 ahead stuns for 18 s. Built as said (the game's butter
 // immobiliser, ZombieStun).

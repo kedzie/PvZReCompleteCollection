@@ -4,7 +4,7 @@ using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Util;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Which plants have Plant Food (planting the plant on itself, see CoreLib PlantFood.cs) and the shared art bundle.
 //

@@ -13,7 +13,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: knocks nearby zombies back and sends two smaller copies down the lane (no
 // numbers). Built: two small copies of 300 each (guess).

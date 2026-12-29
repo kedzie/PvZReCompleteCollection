@@ -1,6 +1,6 @@
 using PvZReCoreLib.Content.Plants;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // A Plant Food that leaves something behind (armour, a lasting change): the opening clip "on", then the plant works on as
 // usual, with the overlay only replacing its looks while a Look is given. The state itself lives on the plant (health above

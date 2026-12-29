@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Sweetheart Snare - PvZ2 plant (12.0.1), checked against https://plantsvszombies.wiki.gg/wiki/Sweetheart_Snare and PLANTPROPERTIES.json
 // (SweetheartSnareDefault) + the ripped PAM (SWEETHEARTSNARE, SWEETHEARTSNARE_BACK).

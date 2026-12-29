@@ -13,7 +13,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: five rock peas of 100 damage that push every zombie back (splash only from
 // level 10, not ported). Built as said; push 64 px. PvZ2's head plates are whatever its plantfood clip draws.

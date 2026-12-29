@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: slams the spear to knock zombies back a tile several times (no numbers).
 // Built: three slams, 100 damage each (guess), 3 tiles of reach.

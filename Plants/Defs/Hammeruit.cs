@@ -8,7 +8,7 @@ using PvZReCoreLib.Content.Plants.Behavior;
 using PvZReCoreLib.Content.Plants.Mint;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Hammeruit - PvZ2 premium plant (12.0.1), checked against https://plantsvszombies.wiki.gg/wiki/Hammeruit and PLANTPROPERTIES.json
 // (HammeruitDefault) + the ripped PAM (HAMMERUIT).

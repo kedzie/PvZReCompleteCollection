@@ -13,7 +13,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki: burrows, takes up to five random zombies (eats what it can, six peas into
 // the rest), then spits a head for each eaten. Built: the peas count as 360 damage; heads hit for 400 (both guessed).

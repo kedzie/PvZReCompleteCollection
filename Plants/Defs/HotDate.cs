@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Hot Date - PvZ2 premium plant (Frostbite Caves), checked against https://plantsvszombies.wiki.gg/wiki/Hot_Date and PLANTPROPERTIES.json
 // (HotDateDefault) + the ripped PAM (HOTDATE).

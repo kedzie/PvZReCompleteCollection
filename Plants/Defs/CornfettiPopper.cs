@@ -12,7 +12,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Corn-fetti Popper - PvZ2 plant (Arma-mint family; code name "cornfetti"), checked against
 // https://plantsvszombies.wiki.gg/wiki/Corn-fetti_Popper and PLANTPROPERTIES.json (cornfetti) + the ripped PAM.

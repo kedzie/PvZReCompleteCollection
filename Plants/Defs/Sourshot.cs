@@ -13,7 +13,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Plant Food (planting it on itself): wiki gives no description; PvZ2 data 3.1 s. Built: 20 normal lemons (damage and
 // knock-back as usual) over the clip; the count is a guess.

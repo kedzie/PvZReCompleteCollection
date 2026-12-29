@@ -1,9 +1,9 @@
 using Il2CppReloaded.Gameplay;
-using PvZCompleteCollection.Plants.Defs;
+using PvZCompleteCollection2.Plants.Defs;
 using PvZReCoreLib.Content.Plants;
 using UnityEngine;
 
-namespace PvZCompleteCollection.Plants.PlantFoods;
+namespace PvZCompleteCollection2.Plants.PlantFoods;
 
 // Mega Gatling Pea's Plant Food.
 // Wiki (plantsvszombies.wiki.gg/wiki/Mega_Gatling_Pea): "150 peas in two seconds" (3000 damage, 20 each), then 5 peas per

@@ -10,7 +10,7 @@ using PvZReCoreLib.Util;
 using UnityEngine;
 using Type = Il2CppSystem.Type;
 
-namespace PvZCompleteCollection.Plants.Defs;
+namespace PvZCompleteCollection2.Plants.Defs;
 
 // Puffball - PvZ2 premium plant (Ail-mint family), checked against https://plantsvszombies.wiki.gg/wiki/Puffball and PLANTPROPERTIES.json
 // (PuffballDefault) + the ripped PAMs (PUFFBALL, PUFFBALL_EXPLOSION, PUFFBALL_EXPLOSION_CONFETTI).
