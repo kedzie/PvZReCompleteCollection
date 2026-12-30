@@ -135,7 +135,7 @@ public class TumbleweedBehaviorController : CustomPlantBehaviorController
     // increases downward on screen, so a positive offset here is what
     // actually moves the tumbleweed down toward ground level. First-pass
     // guess, tune by eye in-game.
-    private const float LaunchYOffset = 60f;
+    private const float LaunchYOffset = 50f;
 
     // Native Straight motion's default speed reads like it was tuned for a
     // small pea, not a rolling tumbleweed - overriding mVelX once at spawn

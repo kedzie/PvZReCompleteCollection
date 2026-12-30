@@ -3,6 +3,7 @@ using Il2CppReloaded.Data;
 using Il2CppReloaded.Gameplay;
 using MelonLoader;
 using PvZReCoreLib.Content.Common.Behavior;
+using PvZReCoreLib.Content.Common.Skins.SkinDataTypes;
 using PvZReCoreLib.Content.Common.Skins.SkinDataTypes.Subtypes.Plant;
 using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Plants.Behavior;
@@ -197,7 +198,8 @@ public class EMPeachBehaviorController : CustomPlantBehaviorController
         var plantObject = Plant.mController?.gameObject;
         if (EMPeachDefinition.BlastPrefab != null && plantObject != null)
         {
-            ZombieClipEffect.SpawnAtWorld(EMPeachDefinition.BlastPrefab, plantObject.transform.position, 2f);
+            var blast = ZombieClipEffect.SpawnAtWorld(EMPeachDefinition.BlastPrefab, plantObject.transform.position, 2f);
+            CentreOn(blast, plantObject);
         }
 
         foreach (var entry in ZombieSnapshot.Get(Board))
@@ -227,6 +229,16 @@ public class EMPeachBehaviorController : CustomPlantBehaviorController
             {
                 ZombieClipEffect.SpawnHit(zombie, EMPeachDefinition.DamagePrefab, 1.5f);
             }
+        }
+    }
+
+    // The pulse's art hangs from an anchor about two rows below its middle: move it so its middle is on the plant's.
+    private static void CentreOn(GameObject effect, GameObject plantObject)
+    {
+        var skin = plantObject.transform.Find("SpriteRendererSkin");
+        if (effect != null && SpriteRendererSkin.TryGetArtBounds(skin != null ? skin : plantObject.transform, out var plantArt))
+        {
+            SpriteRendererSkin.CentreArtOn(effect.transform, plantArt.center);
         }
     }
 

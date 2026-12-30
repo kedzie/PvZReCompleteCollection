@@ -1,3 +1,4 @@
+using PvZReCoreLib.Content.Common.Skins.SkinDataTypes;
 using Il2CppReloaded.Gameplay;
 using PvZReCoreLib.Content.Plants;
 using PvZReCoreLib.Content.Projectiles;
@@ -40,7 +41,7 @@ public static class PlantFoodShot
             var skin = projectile.mController.transform.Find("SpriteRendererSkin");
             if (skin != null)
             {
-                skin.localScale *= scale;
+                SpriteRendererSkin.ScaleAboutArt(skin, skin.localScale * scale);
             }
         }
 
@@ -68,7 +69,7 @@ public static class PlantFoodShot
         int row = target.mRow;
         int fromRow = fx.Plant.mRow;
         AimedFlight.AimPoint(target, AimHeight, out float aimX, out float aimY);
-        aimY += hang * 0.5f;
+        aimY += hang;
         var pointer = projectile.Pointer;
         int age = 0;
 
@@ -85,7 +86,7 @@ public static class PlantFoodShot
             if (zombie != null && !zombie.IsDeadOrDying())
             {
                 AimedFlight.AimPoint(zombie, AimHeight, out aimX, out aimY);
-                aimY += hang * 0.5f;
+                aimY += hang;
                 row = zombie.mRow;
             }
             else

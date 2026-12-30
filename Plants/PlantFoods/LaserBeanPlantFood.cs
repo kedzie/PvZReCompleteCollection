@@ -21,6 +21,11 @@ public class LaserBeanPlantFood : PlantFoodEffect
 
     private bool blasted;
 
+    public override void Preload()
+    {
+        PlantFoodSet.Preload("laserbean");
+    }
+
     public override void Begin()
     {
         Overlay = PlantSkinOverlay.Create(Owner, PlantFoodSet.Prefab("laserbean"));

@@ -21,6 +21,11 @@ public class SnapdragonPlantFood : PlantFoodEffect
 
     private int events;
 
+    public override void Preload()
+    {
+        PlantFoodSet.Preload("snapdragon");
+    }
+
     public override void Begin()
     {
         Overlay = PlantSkinOverlay.Create(Owner, PlantFoodSet.Prefab("snapdragon"));

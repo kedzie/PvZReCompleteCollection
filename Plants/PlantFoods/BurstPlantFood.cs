@@ -8,6 +8,9 @@ namespace PvZCompleteCollection.Plants.PlantFoods;
 public class BurstPlantFood : PlantFoodEffect
 {
     public string Art;
+
+    // Further prefabs of the Plant Food bundle the effect draws.
+    public string[] Also = Array.Empty<string>();
     public int Duration;                     // ticks until the effect is over
     public int[] Strikes = Array.Empty<int>();
     public Action<BurstPlantFood, int> Strike;
@@ -21,6 +24,12 @@ public class BurstPlantFood : PlantFoodEffect
     private int fired;
 
     public override bool HoldsPlant => HoldTicks <= 0 || Ticks < HoldTicks;
+
+    public override void Preload()
+    {
+        PlantFoodSet.Preload(Art);
+        PlantFoodSet.Preload(Also);
+    }
 
     public override void Begin()
     {

@@ -113,7 +113,7 @@ public class MegaGatlingBehaviorController : CustomPlantBehaviorController
     // The giant pea art is anchored at the BOTTOM of its (89 px) ball, unlike the native pea, so it starts lower: shot centre
     // above ground = 66 - offset + 36 (sprite centre above pivot at the skin's 2x scale). The ball is ~63 board px, so its centre
     // goes a little above the barrels (~35) -> offset 67 = 23 + 44.
-    private const float GiantPeaAnchorDrop = 44f;
+    private const float GiantPeaAnchorDrop = 26f;
 
     // Shots seen since the current volley started.
     private int shotsThisVolley;

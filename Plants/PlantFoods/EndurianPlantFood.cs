@@ -10,6 +10,11 @@ namespace PvZCompleteCollection.Plants.PlantFoods;
 // EndurianBehaviorController (health above the maximum IS the armour, so it is saved with the board).
 public class EndurianPlantFood : PlantFoodEffect
 {
+    public override void Preload()
+    {
+        PlantFoodSet.Preload("endurian");
+    }
+
     public override void Begin()
     {
         Owner.TryCast<EndurianBehaviorController>()?.PutOnArmor();

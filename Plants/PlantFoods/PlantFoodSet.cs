@@ -64,6 +64,14 @@ public static class PlantFoodSet
         return prefabs.TryGetValue(name, out var loaded) ? loaded : null;
     }
 
+    public static void Preload(params string[] names)
+    {
+        foreach (var name in names)
+        {
+            Prefab(name);
+        }
+    }
+
     // Deals 'damage' to every zombie that 'hit' accepts and a ground attack may hurt.
     public static void DamageZombies(Board board, int damage, Func<Zombie, bool> hit, DamageFlags flags = (DamageFlags)0)
     {

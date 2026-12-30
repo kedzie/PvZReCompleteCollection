@@ -104,8 +104,8 @@ public class CoconutCannonBehaviorController : CustomPlantBehaviorController
     // (old build: origin at tile top - 7.5) showed the coconut's centre ~185 board px above the barrel mouth (cannon 255 art px = 195 screen px,
     // coconut ~395 screen px above the muzzle). So the origin has to go 7.5 + 185 = ~180 board px below the tile top in total; with the muzzle
     // centre at 42 that makes the drop 138. Played: 138 shot a bit too low, 113 was in the right row but still a bit low, 98 (-15) looked the same, so 68 (-30). Tune by eye.
-    // The skin is now drawn 1.6x, which scales the 88 px between anchor and centre to 141: 68 + 53 keeps the centre where it was.
-    internal const float CoconutAnchorDrop = 121f;
+    // The skin's size does not move it (SpriteRendererSkin.ScaleAboutArt), so this is the drop for the art at 1x.
+    internal const float CoconutAnchorDrop = 68f;
     private const float CoconutSpeed = 2.5f;
 
     private int reload;

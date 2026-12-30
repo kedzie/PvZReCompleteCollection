@@ -8,6 +8,9 @@ namespace PvZCompleteCollection.Plants.PlantFoods;
 public class LastingPlantFood : PlantFoodEffect
 {
     public string Art;
+
+    // Further prefabs of the Plant Food bundle the effect draws.
+    public string[] Also = Array.Empty<string>();
     public int Clip;                                  // ticks of the opening clip
     public bool Holds = true;                         // the plant waits while it plays
     public Action<LastingPlantFood> Apply;            // not on a resume
@@ -23,6 +26,12 @@ public class LastingPlantFood : PlantFoodEffect
     public override bool HoldsPlant => Holds && !Resumed && Ticks < Clip;
 
     public override bool OutlastsPlay => true;
+
+    public override void Preload()
+    {
+        PlantFoodSet.Preload(Art);
+        PlantFoodSet.Preload(Also);
+    }
 
     public override void Begin()
     {

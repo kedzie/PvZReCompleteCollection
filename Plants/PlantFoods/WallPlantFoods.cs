@@ -163,6 +163,7 @@ public static class WallPlantFoods
         return new LastingPlantFood
         {
             Art = "infinut",
+            Also = new[] { "infinut_shield" },
             Clip = Frame(38),
             Apply = fx => fx.Owner.TryCast<InfinutBehaviorController>()?.Restore(),
             StrikeAt = Frame(15),

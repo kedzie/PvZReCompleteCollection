@@ -131,6 +131,7 @@ public static class SpecialPlantFoods
         return new LastingPlantFood
         {
             Art = "sunbean",
+            Also = new[] { "fx_sunburst" },
             Clip = Frame(31),
             Apply = fx =>
             {
@@ -246,6 +247,7 @@ public static class SpecialPlantFoods
         return props.Attach(new BurstPlantFood
         {
             Art = "sweetheartsnare",
+            Also = new[] { "fx_thorn" },
             HoldTicks = Frame(85),
             Duration = Frame(85) + 40,
             Strikes = new[] { Frame(22), Frame(44), Frame(66) },
@@ -385,6 +387,7 @@ public static class SpecialPlantFoods
         return props.Attach(new BurstPlantFood
         {
             Art = "iceweed",
+            Also = new[] { "fx_saw", "fx_sawhit" },
             OffAt = loopStart + 100,
             HoldTicks = loopStart + 100 + Frame(10),
             Duration = Math.Max(loopStart + 100 + Frame(10), loopStart + 30 + SawTicks + 30),

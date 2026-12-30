@@ -126,6 +126,7 @@ public static class AreaPlantFoods
         });
         burst.HoldTicks = burst.Duration;
         burst.Duration += Slowed;
+        burst.Also = new[] { "fx_stallia", "fx_stallia_zombie" };
         return props.Attach(burst);
     }
 
@@ -389,6 +390,7 @@ public static class AreaPlantFoods
         });
         burst.HoldTicks = burst.Duration;
         burst.Duration += 80;
+        burst.Also = new[] { "fx_leaf" };
         return props.Attach(burst);
     }
 
@@ -618,6 +620,7 @@ public static class AreaPlantFoods
         return props.Attach(new BurstPlantFood
         {
             Art = "headbutter_lettuce",
+            Also = new[] { "fx_butter" },
             OffAt = loopStart + 110,
             Duration = loopStart + 110 + Frame(17),
             Strikes = Repeat(loopStart, 11, 10),

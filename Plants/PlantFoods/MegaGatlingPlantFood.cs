@@ -22,6 +22,11 @@ public class MegaGatlingPlantFood : PlantFoodEffect
 
     private int fired;
 
+    public override void Preload()
+    {
+        PlantFoodSet.Preload("megagatling", "megagatling_stage2");
+    }
+
     public override void Begin()
     {
         // The upgraded look, if it is already on, is put away for the burst (the controller puts it back).

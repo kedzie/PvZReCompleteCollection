@@ -96,6 +96,7 @@ public static class ShooterPlantFoods
         return props.Attach(new BurstPlantFood
         {
             Art = "electric_peashooter",
+            Also = new[] { "fx_electroball_small" },
             Duration = Frame(79),
             Strikes = new[] { Frame(40) },
             Strike = (fx, _) =>
@@ -484,7 +485,7 @@ public static class ShooterPlantFoods
                 var targets = Shot.Random(board, 4);
                 for (int i = 0; i < targets.Count; i++)
                 {
-                    Shot.At(fx, type, targets[i], plant.mX + 20f, plant.mY + 60f, 60f, 100 + i * 12, 240f, 1.8f,
+                    Shot.At(fx, type, targets[i], plant.mX + 20f, plant.mY + 33f, 34f, 100 + i * 12, 240f, 1.8f,
                         (hit, x, row) =>
                         {
                             Hit(hit, Definition<DuskLobberProjectileDefinition>(type)?.HitEffectPrefab, 1.5f);
@@ -645,6 +646,7 @@ public static class ShooterPlantFoods
         return props.Attach(new BurstPlantFood
         {
             Art = "lightningreed",
+            Also = new[] { "fx_cloud" },
             HoldTicks = Frame(30),
             Duration = 1500,
             Each = fx =>
