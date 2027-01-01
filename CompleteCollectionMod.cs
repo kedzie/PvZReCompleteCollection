@@ -349,6 +349,9 @@ public class CompleteCollectionMod : MelonMod
 
             // Plants only other plants make. Last, so that they never shift another plant's SeedType (saved games).
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<InfinutShieldDefinition>());
+
+            // Added later than the shields above: after them, for the same reason.
+            ZombieCards.RegisterZomboss();
         };
     }
     

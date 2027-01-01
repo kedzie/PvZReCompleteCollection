@@ -102,4 +102,14 @@ public static class ZombieCards
             description: "A hypnotized Gatling Pea Zombie. It walks right and fires bursts of four peas at the enemy zombies in its lane.",
             tooltip: "Conjures a hypnotized Gatling Pea Zombie that shoots bursts at enemy zombies.");
     }
+
+    // Dr. Zomboss himself, hypnotized (CoreLib HypnotizedZomboss): 1000 sun (CoreLib's default for him), 3 minutes to
+    // recharge, not in Versus, a rare drop on belts, never in a vase, one on the lawn at a time. A method of its own so that
+    // it can be registered last.
+    public static void RegisterZomboss()
+    {
+        ZombieCardRegistry.Register(ZombieType.Boss, rechargeTime: 18000, allowInVersus: false,
+            description: "Dr. Zomboss, hypnotized. His Zombot arrives at the left edge of the lawn, wherever you plant the card, attacks to the right, and stays for three minutes or until the zombies bring him down (8000 health). He drops hypnotized zombies, rolls fireballs and iceballs through the enemy, and drops his RV on the thickest crowd. Enemy zombies bite his face when it is down and his feet otherwise. Only one of yours at a time. On the Zomboss fight he goes head to head with the real one: their fireballs and iceballs hurt each other.",
+            tooltip: "Brings in a hypnotized Dr. Zomboss to fight for you for three minutes.");
+    }
 }
