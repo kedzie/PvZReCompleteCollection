@@ -26,7 +26,7 @@ public class PeapodDefinition : CustomPlantDefinition
 
         SetName("Peapod", false);
         SetDescription("Peapod is a pea shooter with a sense of humour. He has studied quantum spatial mechanics in clown college, and it shows.", false);
-        SetTooltip("Peapod shoots peas down his lane. Plant him on himself again to grow another head, up to five.", false);
+        SetTooltip("Peapod shoots peas down his lane. Plant him on himself again to grow another head, up to five. Once more on five heads: five giant peas.", false);
 
         // PvZ2 PeapodDefault: Cost 125, Hitpoints 300, PacketCooldown 5. PvZ2's Peashooter is 100,
         // so 125 is the same 1.25x step; Hitpoints 300 equal Replanted's Peashooter.
@@ -40,8 +40,9 @@ public class PeapodDefinition : CustomPlantDefinition
         m_versusSuddenDeathRefreshTime = 125;
 
         // PvZ2's one real projectile Action (PeaDefault) cools down 1.35-1.5 s - the same as
-        // FirePeashooter's, which uses 140. (The data's second Action is Plant Food's giant pea;
-        // this mod has no Plant Food.)
+        // FirePeashooter's, which uses 140. (The data's second Action is Plant Food's giant pea.)
+        // Plant Food (a planting on all five heads, ShooterPlantFoods): five giant peas of 400 damage whatever the head
+        // count (plantsvszombies.wiki.gg/wiki/Pea_Pod_(PvZ2)). Its higher-level damage and fire-pea version are not done.
         m_launchRate = 140;
 
         // PvZ2 family: Appease-mint.

@@ -115,11 +115,11 @@ public class LaserBeanBehaviorController : CustomPlantBehaviorController
 
     // Where the beam leaves the plant, in board pixels from the plant's origin (its feet-centre): the mouth is a little
     // to the right of the middle and about 45 px up. Tune by eye in game.
-    private const float MouthDx = 40f;
-    private const float MouthDy = 45f;
+    // Where it leaves the plant: the eye, measured on the attack frames (art pixels from the plant's anchor).
+    private const float MouthX = 23f;
+    private const float MouthUp = 124f;
 
     // World units per board pixel at unit board scale (same GameAssembly constant ZombieClipEffect uses).
-    private const float WorldPerBoardPixel = 2.82f;
 
     // Seconds the effect copies are kept when their clip's length is unknown.
     private const float EffectFallbackSeconds = 1f;
@@ -226,19 +226,7 @@ public class LaserBeanBehaviorController : CustomPlantBehaviorController
         return false;
     }
 
-    // The mouth in world space: the plant's controller object sits at the plant's feet-centre.
-    private Vector3? MouthWorldPosition()
-    {
-        var controllerObject = Plant?.mController?.gameObject;
-        if (controllerObject == null)
-        {
-            return null;
-        }
-
-        float boardScale = controllerObject.transform.parent != null ? controllerObject.transform.parent.lossyScale.x : 1f;
-        float world = WorldPerBoardPixel * boardScale;
-        return controllerObject.transform.position + new Vector3(MouthDx * world, MouthDy * world, 0f);
-    }
+    private Vector3? MouthWorldPosition() => PlantEffectSpawner.ArtPoint(Plant, MouthX, MouthUp);
 
     #endregion
 }

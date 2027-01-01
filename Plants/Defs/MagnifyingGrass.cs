@@ -113,9 +113,9 @@ public class MagnifyingGrassBehaviorController : CustomPlantBehaviorController
     private const float RightEdgeSlack = 60f;
 
     // Where the bolt leaves the plant (the data's SpawnOffset {35, -32}), in board pixels from the plant's feet-centre.
-    private const float MouthDx = 35f;
-    private const float MouthDy = 60f;
-    private const float WorldPerBoardPixel = 2.82f;
+    // Where it leaves the plant: the glow in front of the crystal, measured on the attack frames (art pixels from the plant's anchor).
+    private const float MouthX = 80f;
+    private const float MouthUp = 79f;
 
     private const int FailsafeTicks = 60;
 
@@ -156,6 +156,11 @@ public class MagnifyingGrassBehaviorController : CustomPlantBehaviorController
     }
 
     // The player taps it: 50 sun for a bolt at the first zombie of its lane.
+    // Able to shoot now: a controller press with its own seed in hand fires, not feeds (CoreLib TapAimPatches). Otherwise (still
+    // casting, no target, not enough sun) that press is free for Plant Food.
+    public override bool IsTapAimReady() =>
+        Board != null && IsSkinApplied && castTicks <= 0 && FindTarget() != null && Board.CanTakeSunMoney(SunCost, 0);
+
     public override void OnPlantTapped(int x, int y)
     {
         if (Board == null || !IsSkinApplied || castTicks > 0)
@@ -242,18 +247,7 @@ public class MagnifyingGrassBehaviorController : CustomPlantBehaviorController
         return best;
     }
 
-    private Vector3? MouthWorldPosition()
-    {
-        var controllerObject = Plant?.mController?.gameObject;
-        if (controllerObject == null)
-        {
-            return null;
-        }
-
-        float boardScale = controllerObject.transform.parent != null ? controllerObject.transform.parent.lossyScale.x : 1f;
-        float world = WorldPerBoardPixel * boardScale;
-        return controllerObject.transform.position + new Vector3(MouthDx * world, MouthDy * world, 0f);
-    }
+    private Vector3? MouthWorldPosition() => PlantEffectSpawner.ArtPoint(Plant, MouthX, MouthUp);
 
     public override void Reset()
     {

@@ -12,7 +12,8 @@ using Type = Il2CppSystem.Type;
 
 namespace PvZCompleteCollection.Plants.Defs;
 
-// Plant Food: not ported - planting it on itself already stacks it (PvZ2's Plant Food would grow it to full size and burst it).
+// Plant Food (a planting on stage three, ShooterPlantFoods): he explodes, 1800 damage to every zombie on the lawn, and is gone
+// (wiki: "grow to his maximum size and then proceed to self-destruct", 1800 in a 9x7 area).
 [RegisterTypeInIl2Cpp]
 public class UltomatoDefinition : CustomPlantDefinition
 {
@@ -37,7 +38,7 @@ public class UltomatoDefinition : CustomPlantDefinition
 
         SetName("Ultomato", false);
         SetDescription("Ultomato charges up, then fires a devastating laser down its lane for two seconds, burning the first zombie and carrying on to the next. Plant another Ultomato on top of it to grow it, up to three times: each stage hits much harder and is tougher.", false);
-        SetTooltip("Charges, then a 2-second laser burns the first zombie in its lane (350 / 750 / 1600 damage by stage). Plant it again on itself to grow it.", false);
+        SetTooltip("Charges, then a 2-second laser burns the first zombie in its lane (350 / 750 / 1600 damage by stage). Plant it again on itself to grow it; once more at full size and it explodes.", false);
 
         // The PvZ2 wiki (international version): Cost 250, recharge 6.5 s (level 1), toughness 300 / 400 / 500 by stage. The data
         // file's PacketCooldown 7 and Hitpoints 300 are the Chinese version's. The data's CostPerExistingPlant 50 (the wiki: "costs
@@ -119,7 +120,7 @@ public class UltomatoDefinition : CustomPlantDefinition
 // 350 / 750 / 1600 (the data's BeamDPSUpgrade1-3; the wiki's "almost as much as a Cherry Bomb" at stage 3 and "kills a
 // Gargantuar in 3 hits" read those as the total of one beam, so that is what is used), stage health 300 / 400 / 500.
 // Not done: costing more with every Ultomato on the board; shooting at gravestones and other obstacles when there is no
-// zombie; the China-only splash upgrade; Plant Food and the powered version.
+// zombie; the China-only splash upgrade; the powered version.
 [RegisterTypeInIl2Cpp]
 public class UltomatoBehaviorController : CustomPlantBehaviorController
 {
@@ -146,13 +147,10 @@ public class UltomatoBehaviorController : CustomPlantBehaviorController
     private const int LastColumnIndex = 8;
     private const float RightEdgeSlack = 60f;
 
-    // Where the beam leaves the plant, in board pixels from its origin (the feet-centre): a little to the right of the middle,
-    // at the height of the tomato's face, which grows with the stage. Tune by eye in game.
-    private const float MouthDx = 25f;
-    private static readonly float[] MouthDy = { 4f, 9f, 14f };
-
-    // World units per board pixel at unit board scale (same GameAssembly constant ZombieClipEffect uses).
-    private const float WorldPerBoardPixel = 2.82f;
+    // Where the beam leaves the plant: the front of the tomato's face, which rises with each stage (art pixels from the plant's
+    // anchor, measured on the attack frames).
+    private static readonly float[] MouthX = { 51f, 68f, 73f };
+    private static readonly float[] MouthUp = { 121f, 169f, 209f };
 
     private const float HitScale = 0.8f;
     private const float EffectFallbackSeconds = 1f;
@@ -388,19 +386,7 @@ public class UltomatoBehaviorController : CustomPlantBehaviorController
         return best;
     }
 
-    // The mouth in world space: the plant's controller object sits at the plant's feet-centre.
-    private Vector3? MouthWorldPosition(int stage)
-    {
-        var controllerObject = Plant?.mController?.gameObject;
-        if (controllerObject == null)
-        {
-            return null;
-        }
-
-        float boardScale = controllerObject.transform.parent != null ? controllerObject.transform.parent.lossyScale.x : 1f;
-        float world = WorldPerBoardPixel * boardScale;
-        return controllerObject.transform.position + new Vector3(MouthDx * world, MouthDy[stage - 1] * world, 0f);
-    }
+    private Vector3? MouthWorldPosition(int stage) => PlantEffectSpawner.ArtPoint(Plant, MouthX[stage - 1], MouthUp[stage - 1]);
 
     public override void Reset()
     {

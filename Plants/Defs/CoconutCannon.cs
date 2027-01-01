@@ -171,6 +171,9 @@ public class CoconutCannonBehaviorController : CustomPlantBehaviorController
     }
 
     // The player taps him: if he is loaded he fires.
+    // Loaded: a controller press with the cannon's own seed in hand fires, not feeds (CoreLib TapAimPatches).
+    public override bool IsTapAimReady() => skinApplied && reload <= 0 && castTicks <= 0;
+
     public override void OnPlantTapped(int x, int y)
     {
         if (Board == null || !skinApplied || reload > 0 || castTicks > 0)

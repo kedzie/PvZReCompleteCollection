@@ -126,9 +126,9 @@ public class VoltSnapdragonBehaviorController : CustomPlantBehaviorController
     private const float ReachAhead = 160f;
 
     // Where the beam leaves the mouth, in board pixels from the plant's feet-centre. Tune by eye in game.
-    private const float MouthDx = 40f;
-    private const float MouthDy = 40f;   // was 45: the art's ground line was re-pinned to the resting pose (13 art px = 4.6 board px lower)
-    private const float WorldPerBoardPixel = 2.82f;
+    // Where it leaves the plant: the orb it charges over its head, measured on the attack frames (art pixels from the plant's anchor).
+    private const float MouthX = 10f;
+    private const float MouthUp = 192f;
 
     private const int CheckInterval = 5;
     private const int StartClipTicks = 70;
@@ -353,18 +353,7 @@ public class VoltSnapdragonBehaviorController : CustomPlantBehaviorController
         }
     }
 
-    private Vector3? MouthWorldPosition()
-    {
-        var controllerObject = Plant?.mController?.gameObject;
-        if (controllerObject == null)
-        {
-            return null;
-        }
-
-        float boardScale = controllerObject.transform.parent != null ? controllerObject.transform.parent.lossyScale.x : 1f;
-        float world = WorldPerBoardPixel * boardScale;
-        return controllerObject.transform.position + new Vector3(MouthDx * world, MouthDy * world, 0f);
-    }
+    private Vector3? MouthWorldPosition() => PlantEffectSpawner.ArtPoint(Plant, MouthX, MouthUp);
 
     public override void Reset()
     {

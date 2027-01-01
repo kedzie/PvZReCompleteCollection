@@ -43,6 +43,13 @@ public static class PlantEffectSpawner
         return true;
     }
 
+    // A point of one of the mod's own plants' art, for a beam or a bolt to start from: (x right, up) art pixels from its anchor.
+    // Use this, not the controller object: that sits at the tile's top-left corner, far above and left of the drawn plant.
+    public static Vector3? ArtPoint(Plant plant, float x, float up)
+    {
+        return TryGetAnchor(plant, out var anchor, out float unit) ? anchor + new Vector3(x * unit, up * unit, 0f) : null;
+    }
+
     // The skin's "anim" transform: the SpriteRenderer whose per-frame pivots are the plant's art anchor. A child of it is placed in art pixels
     // from that anchor (its local units are art pixels, its lossy scale is one art pixel in world units) and follows the plant wherever it is.
     public static Transform FindAnim(Plant plant)

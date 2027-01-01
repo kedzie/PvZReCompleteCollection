@@ -131,11 +131,11 @@ public class HocusCrocusBehaviorController : CustomPlantBehaviorController
     private const int ClipTicks = 250;
 
     // Where the bolt leaves her, in board pixels from the plant's feet-centre. Tune by eye in game.
-    private const float MouthDx = 20f;
-    private const float MouthDy = 67f;   // was 70; the art's ground line was re-pinned to her resting pose (8 art px = 3 board px lower)
+    // Where it leaves the plant: the flash in front of her, measured on the attack frames (art pixels from the plant's anchor).
+    private const float MouthX = 87f;
+    private const float MouthUp = 99f;
 
     // World units per board pixel at unit board scale (same GameAssembly constant ZombieClipEffect uses).
-    private const float WorldPerBoardPixel = 2.82f;
 
     private int cooldown;
     private int castTicks;
@@ -233,19 +233,7 @@ public class HocusCrocusBehaviorController : CustomPlantBehaviorController
         cooldown = RechargeTicks;
     }
 
-    // The mouth in world space: the plant's controller object sits at the plant's feet-centre.
-    private Vector3? MouthWorldPosition()
-    {
-        var controllerObject = Plant?.mController?.gameObject;
-        if (controllerObject == null)
-        {
-            return null;
-        }
-
-        float boardScale = controllerObject.transform.parent != null ? controllerObject.transform.parent.lossyScale.x : 1f;
-        float world = WorldPerBoardPixel * boardScale;
-        return controllerObject.transform.position + new Vector3(MouthDx * world, MouthDy * world, 0f);
-    }
+    private Vector3? MouthWorldPosition() => PlantEffectSpawner.ArtPoint(Plant, MouthX, MouthUp);
 
     public override void Reset()
     {

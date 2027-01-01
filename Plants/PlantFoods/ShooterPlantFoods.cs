@@ -17,6 +17,8 @@ public static class ShooterPlantFoods
 {
     public static void Register()
     {
+        PlantFood.Register("PeapodBehaviorController", Peapod);
+        PlantFood.Register("UltomatoBehaviorController", Ultomato);
         PlantFood.Register("PrimalPeashooterBehaviorController", PrimalPeashooter);
         PlantFood.Register("ElectricPeashooterBehaviorController", ElectricPeashooter);
         PlantFood.Register("SourshotBehaviorController", Sourshot);
@@ -57,6 +59,56 @@ public static class ShooterPlantFoods
     {
         var rect = plant.GetPlantRect();
         return new Vector2(rect.x + rect.width * fx, rect.y + rect.height * fy);
+    }
+
+    // Only with all five heads (a planting before that grows a head). Five giant peas of 400 damage down the lane, however
+    // many heads there are; they leave on the clip's use_action frames (60, 92, ... counted from the start of "on").
+    private static PlantFoodEffect Peapod()
+    {
+        return new BurstPlantFood
+        {
+            Art = "peapod",
+            Duration = Frame(227),
+            Strikes = Repeat(Frame(60), Frame(32), 5),
+            Strike = (fx, _) =>
+            {
+                var type = MegaGatlingGiantPeaDefinition.GiantPeaProjectileType;
+                var plant = fx.Plant;
+                Shot.Along(fx, type, plant.mX + 30f, plant.mY + 56f, 3.33f, 1f, (zombie, _) =>
+                {
+                    Hit(zombie, Definition<MegaGatlingGiantPeaDefinition>(type)?.HitEffectPrefab);
+                    Shot.Hurt(zombie, 400);
+                    return false;
+                });
+            },
+        };
+    }
+
+    // Only at full size (stage three). He blows himself up: 1800 damage to every zombie on the lawn, and he is gone.
+    private static PlantFoodEffect Ultomato()
+    {
+        bool blown = false;
+        return new BurstPlantFood
+        {
+            Art = "ultomato",
+            Duration = Frame(69),
+            Strikes = new[] { Frame(25) },
+            Strike = (fx, _) =>
+            {
+                blown = true;
+                foreach (var zombie in Shot.Zombies(fx.Board))
+                {
+                    Shot.Hurt(zombie, 1800);
+                }
+            },
+            Ended = fx =>
+            {
+                if (blown && !fx.Plant.mDead)
+                {
+                    fx.Plant.Die();
+                }
+            },
+        };
     }
 
     // Five rock peas of 100 damage that always push back.

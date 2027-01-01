@@ -129,9 +129,9 @@ public class LightningReedBehaviorController : CustomPlantBehaviorController
     private const int TriggerRows = 1;
 
     // The bolt leaves the reed's tip (data SpawnOffset {35, -32}).
-    private const float MouthDx = 40f;
-    private const float MouthDy = 47f;   // was 55; the art's ground line was re-pinned to the reed's resting pose (22 art px = 8 board px lower)
-    private const float WorldPerBoardPixel = 2.82f;
+    // Where it leaves the plant: the reed's tip, measured on the attack frames (art pixels from the plant's anchor).
+    private const float MouthX = 8f;
+    private const float MouthUp = 124f;
     private const float EffectSeconds = 0.6f;
 
     private int cooldown;
@@ -356,19 +356,7 @@ public class LightningReedBehaviorController : CustomPlantBehaviorController
         }
     }
 
-    // The reed's tip in world space: the plant's controller object sits at the plant's feet-centre.
-    private Vector3? MouthWorldPosition()
-    {
-        var controllerObject = Plant?.mController?.gameObject;
-        if (controllerObject == null)
-        {
-            return null;
-        }
-
-        float boardScale = controllerObject.transform.parent != null ? controllerObject.transform.parent.lossyScale.x : 1f;
-        float world = WorldPerBoardPixel * boardScale;
-        return controllerObject.transform.position + new Vector3(MouthDx * world, MouthDy * world, 0f);
-    }
+    private Vector3? MouthWorldPosition() => PlantEffectSpawner.ArtPoint(Plant, MouthX, MouthUp);
 
     public override void Reset()
     {
