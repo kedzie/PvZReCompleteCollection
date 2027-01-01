@@ -104,6 +104,21 @@ public class CompleteCollectionMod : MelonMod
     public static string AkeeBundleId = "PvZCC_AkeeAssets";
     public static string GrapeshotBundleId = "PvZCC_GrapeshotAssets";
     public static string JackOLanternBundleId = "PvZCC_JackOLanternAssets";
+    public static string ToadstoolBundleId = "PvZCC_ToadstoolAssets";
+    public static string CaulipowerBundleId = "PvZCC_CaulipowerAssets";
+    public static string RotobagaBundleId = "PvZCC_RotobagaAssets";
+    public static string RedStingerBundleId = "PvZCC_RedStingerAssets";
+    public static string GooPeashooterBundleId = "PvZCC_GooPeashooterAssets";
+    public static string ImpPearBundleId = "PvZCC_ImpPearAssets";
+    public static string ParsnipBundleId = "PvZCC_ParsnipAssets";
+    public static string StrawburstBundleId = "PvZCC_StrawburstAssets";
+    public static string ElectricCurrantBundleId = "PvZCC_ElectricCurrantAssets";
+    public static string SolarTomatoBundleId = "PvZCC_SolarTomatoAssets";
+    public static string ShrinkingVioletBundleId = "PvZCC_ShrinkingVioletAssets";
+    public static string TurkeypultBundleId = "PvZCC_TurkeypultAssets";
+    public static string HeathSeekerBundleId = "PvZCC_HeathSeekerAssets";
+    public static string MeteorFlowerBundleId = "PvZCC_MeteorFlowerAssets";
+    public static string ElectricPeelBundleId = "PvZCC_ElectricPeelAssets";
 
     #endregion
 
@@ -209,6 +224,21 @@ public class CompleteCollectionMod : MelonMod
             RegistryBridge.RegisterAssetBundle(AkeeBundleId, "Mods/CompleteCollection/pvzakeebundle");
             RegistryBridge.RegisterAssetBundle(GrapeshotBundleId, "Mods/CompleteCollection/pvzgrapeshotbundle");
             RegistryBridge.RegisterAssetBundle(JackOLanternBundleId, "Mods/CompleteCollection/pvzjackolanternbundle");
+            RegistryBridge.RegisterAssetBundle(ToadstoolBundleId, "Mods/CompleteCollection/pvztoadstoolbundle");
+            RegistryBridge.RegisterAssetBundle(CaulipowerBundleId, "Mods/CompleteCollection/pvzcaulipowerbundle");
+            RegistryBridge.RegisterAssetBundle(RotobagaBundleId, "Mods/CompleteCollection/pvzrotorutabagabundle");
+            RegistryBridge.RegisterAssetBundle(RedStingerBundleId, "Mods/CompleteCollection/pvzredstingerbundle");
+            RegistryBridge.RegisterAssetBundle(GooPeashooterBundleId, "Mods/CompleteCollection/pvzgoopeashooterbundle");
+            RegistryBridge.RegisterAssetBundle(ImpPearBundleId, "Mods/CompleteCollection/pvzimpearbundle");
+            RegistryBridge.RegisterAssetBundle(ParsnipBundleId, "Mods/CompleteCollection/pvzparsnipbundle");
+            RegistryBridge.RegisterAssetBundle(StrawburstBundleId, "Mods/CompleteCollection/pvzstrawburstbundle");
+            RegistryBridge.RegisterAssetBundle(ElectricCurrantBundleId, "Mods/CompleteCollection/pvzelectriccurrantbundle");
+            RegistryBridge.RegisterAssetBundle(SolarTomatoBundleId, "Mods/CompleteCollection/pvzsolar_tomatobundle");
+            RegistryBridge.RegisterAssetBundle(ShrinkingVioletBundleId, "Mods/CompleteCollection/pvzshrinking_violetbundle");
+            RegistryBridge.RegisterAssetBundle(TurkeypultBundleId, "Mods/CompleteCollection/pvzturkeypultbundle");
+            RegistryBridge.RegisterAssetBundle(HeathSeekerBundleId, "Mods/CompleteCollection/pvzheathseekerbundle");
+            RegistryBridge.RegisterAssetBundle(MeteorFlowerBundleId, "Mods/CompleteCollection/pvzmeteorflowerbundle");
+            RegistryBridge.RegisterAssetBundle(ElectricPeelBundleId, "Mods/CompleteCollection/pvzelectricpeelbundle");
 
         };
         
@@ -344,6 +374,26 @@ public class CompleteCollectionMod : MelonMod
             CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<GrapeProjectileDefinition>());
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<GrapeshotDefinition>());
             CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<JackOLanternDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ToadstoolDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<CaulipowerDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<RotobagaDefinition>());
+            RedStingerPetalDefinition.Weak = false;
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<RedStingerPetalDefinition>());
+            RedStingerPetalDefinition.Weak = true;
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<RedStingerPetalDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<RedStingerDefinition>());
+            CustomContentRegistry.RegisterCustomProjectile(ScriptableObject.CreateInstance<GooPeaDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<GooPeashooterDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ImpPearDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ParsnipDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<StrawburstDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ElectricCurrantDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<SolarTomatoDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ShrinkingVioletDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<TurkeypultDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<HeathSeekerDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<MeteorFlowerDefinition>());
+            CustomContentRegistry.RegisterCustomPlant(ScriptableObject.CreateInstance<ElectricPeelDefinition>());
 
             ZombieCards.RegisterAll();
 

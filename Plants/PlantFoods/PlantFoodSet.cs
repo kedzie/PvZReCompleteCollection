@@ -38,6 +38,7 @@ public static class PlantFoodSet
         AreaPlantFoods.Register();
         WallPlantFoods.Register();
         SpecialPlantFoods.Register();
+        BatchElevenPlantFoods.Register();
     }
 
     // A prefab of the Plant Food bundle, loaded on first use. Null (and a warning) when the bundle is missing: the burst then
